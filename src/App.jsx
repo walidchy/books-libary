@@ -14,6 +14,12 @@ import { ReadingListsProvider } from './contexts/ReadingListsContext';
 
 function App() {
   const location = useLocation();
+  useEffect(() => {
+    if (location.pathname !== '/' || location.hash !== '#search-section') return;
+    const section = document.getElementById('search-section');
+    section?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    section?.focus({ preventScroll: true });
+  }, [location.pathname, location.hash]);
   const { isDarkMode, toggleDarkMode } = useDarkMode();
   const { 
     books, 

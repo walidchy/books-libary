@@ -4,7 +4,8 @@ import { BookCard } from '../components/BookCard';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
 import { ArrowLeftIcon, Squares2X2Icon, ListBulletIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '../contexts/LanguageContext';
-import axios from 'axios';
+import { Link, useSearchParams } from 'react-router-dom';
+import { useBooks } from '../hooks/useBooks';
 
 export const CategoriesPage = ({ favorites, toggleFavorite }) => {
   const { t } = useLanguage();
@@ -13,105 +14,56 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
     {
       key: 'science',
       name: t('categories.science'),
-      description: t('categories.scienceDesc'),
-      count: '1,200+'
+      description: t('categories.scienceDesc')
     },
     {
       key: 'fiction',
       name: t('categories.fiction'),
-      description: t('categories.fictionDesc'),
-      count: '2,500+'
+      description: t('categories.fictionDesc')
     },
     {
       key: 'history',
       name: t('categories.history'),
-      description: t('categories.historyDesc'),
-      count: '800+'
+      description: t('categories.historyDesc')
     },
     {
       key: 'romance',
       name: t('categories.romance'),
-      description: t('categories.romanceDesc'),
-      count: '1,500+'
+      description: t('categories.romanceDesc')
     },
     {
       key: 'technology',
       name: t('categories.technology'),
-      description: t('categories.technologyDesc'),
-      count: '600+'
+      description: t('categories.technologyDesc')
     },
     {
       key: 'education',
       name: t('categories.education'),
-      description: t('categories.educationDesc'),
-      count: '900+'
+      description: t('categories.educationDesc')
     }
   ];
-  const [selectedCategory, setSelectedCategory] = useState(null);
-  const [categoryBooks, setCategoryBooks] = useState([]);
-  const [categoryLoading, setCategoryLoading] = useState(false);
-  const [viewMode, setViewMode] = useState('grid'); // grid, list, compact
-
-  const handleCategorySelect = async (categoryKey) => {
-    setSelectedCategory(categoryKey);
-    setCategoryLoading(true);
-    
-    try {
-      const response = await axios.get('https://openlibrary.org/search.json', {
-        params: {
-          q: `subject:${categoryKey}`,
-          limit: 40
-        }
-      });
-      if (response.data.docs) {
-        const processed = response.data.docs.map(doc => ({
-          key: doc.key.replace('/works/', ''),
-          title: doc.title || 'Untitled',
-          authors: doc.author_name || ['Unknown Author'],
-          coverUrl: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : '/placeholder-book.png',
-          firstPublishYear: doc.first_publish_year || null,
-          subjects: doc.subject || [],
-          description: doc.first_sentence ? doc.first_sentence[0] : '',
-          pageCount: doc.number_of_pages_median || null,
-          averageRating: doc.ratings_average || null,
-          ratingsCount: doc.ratings_count || 0,
-          publisher: doc.publisher ? doc.publisher[0] : '',
-          isbn: doc.isbn ? doc.isbn[0] : '',
-          previewLink: `https://openlibrary.org${doc.key}`,
-          infoLink: `https://openlibrary.org${doc.key}`
-        }));
-        setCategoryBooks(processed);
-      } else {
-        setCategoryBooks([]);
-      }
-    } catch (error) {
-      console.error('Error fetching category books:', error);
-      setCategoryBooks([]);
-    } finally {
-      setCategoryLoading(false);
-    }
-  };
-
-  const handleBackToCategories = () => {
-    setSelectedCategory(null);
-    setCategoryBooks([]);
-  };
-
-  const selectedCategoryData = categories.find(cat => cat.key === selectedCategory);
+  const [params] = useSearchParams();
+  const [viewMode, setViewMode] = useState('grid');
+  const selectedCategoryData = categories.find(({ key }) => key === params.get('subject'));
+  const selectedCategory = selectedCategoryData?.key ?? null;
+  const {
+    books: categoryBooks, loading: categoryLoading, error, retry,
+    hasMore, loadMoreBooks, loadingMore,
+  } = useBooks(selectedCategory);
 
   if (selectedCategory) {
     return (
       <div className="min-h-screen">
         {/* Category Header */}
-        <div className="bg-gradient-to-br from-primary-50 to-accent-50 dark:from-gray-900 dark:to-gray-800 py-12 -mt-8 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+        <div className="bg-gradient-to-br from-primary-50 to-accent-50 py-8 dark:from-gray-900 dark:to-gray-800 sm:py-12">
           <div className="container-custom">
-            <button
-              onClick={handleBackToCategories}
+            <Link
+              to="/categories"
               className="flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors mb-6 group"
             >
               <ArrowLeftIcon className="h-5 w-5 transform group-hover:-translate-x-1 transition-transform" />
               <span className="font-medium">{t('categories.backToCategories')}</span>
-            </button>
+            </Link>
             
             <div className="text-center space-y-4">
               <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white dark:bg-gray-800 shadow-lg">
@@ -138,7 +90,7 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
 
         {/* View Mode Toggle */}
         <div className="container-custom mt-8">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          {!categoryLoading && categoryBooks.length > 0 && <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-gray-600 dark:text-gray-400">
               {t('categories.foundBooks').replace('{{count}}', categoryBooks.length)}
             </p>
@@ -151,6 +103,7 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
                     : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
                 aria-label="Grid view"
+                aria-pressed={viewMode === 'grid'}
               >
                 <Squares2X2Icon className="h-5 w-5" />
               </button>
@@ -162,11 +115,12 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
                     : 'text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-800'
                 }`}
                 aria-label="List view"
+                aria-pressed={viewMode === 'list'}
               >
                 <ListBulletIcon className="h-5 w-5" />
               </button>
             </div>
-          </div>
+          </div>}
 
           {categoryLoading ? (
             <LoadingSkeleton />
@@ -193,7 +147,20 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
             </div>
           )}
 
-          {!categoryLoading && categoryBooks.length === 0 && (
+          {error && (
+            <div className="mt-6 rounded-xl border border-red-300 p-5 text-center dark:border-red-900">
+              <p className="mb-3 text-red-800 dark:text-red-300" role="alert">{t('home.booksError')}</p>
+              <button type="button" className="btn-primary" onClick={retry}>{t('home.retry')}</button>
+            </div>
+          )}
+          {!categoryLoading && !error && hasMore && (
+            <div className="mt-6 text-center">
+              <button type="button" className="btn-primary" disabled={loadingMore} onClick={loadMoreBooks}>
+                {t(loadingMore ? 'home.loading' : 'home.loadMore')}
+              </button>
+            </div>
+          )}
+          {!categoryLoading && !error && categoryBooks.length === 0 && (
             <div className="text-center py-20">
               <div className="inline-flex p-6 rounded-full bg-gray-100 dark:bg-gray-800 mb-6">
                 <Squares2X2Icon className="h-12 w-12 text-gray-400" />
@@ -204,12 +171,12 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
               <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-6">
                 {t('categories.noBooksInCategory')}
               </p>
-              <button 
-                onClick={handleBackToCategories}
+              <Link
+                to="/categories"
                 className="btn-primary"
               >
                 {t('categories.browseOtherCategories')}
-              </button>
+              </Link>
             </div>
           )}
         </div>
@@ -240,10 +207,7 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
               className="animate-fade-up"
               style={{ animationDelay: `${index * 100}ms` }}
             >
-              <CategoryCard 
-                category={category}
-                onCategorySelect={handleCategorySelect}
-              />
+              <CategoryCard category={category} />
             </div>
           ))}
         </div>
@@ -259,12 +223,12 @@ export const CategoriesPage = ({ favorites, toggleFavorite }) => {
               {t('categories.cantFindBookDesc')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="btn bg-white text-primary-600 hover:bg-gray-100 px-8 py-3">
+              <Link to="/#search-section" className="btn bg-white text-primary-600 hover:bg-gray-100 px-8 py-3">
                 {t('categories.advancedSearch')}
-              </button>
-              <button className="btn bg-white/20 backdrop-blur-sm text-white border border-white/30 hover:bg-white/30 px-8 py-3">
+              </Link>
+              <Link to="/contact" className="btn bg-white/20 backdrop-blur-sm text-white border border-white/30 hover:bg-white/30 px-8 py-3">
                 {t('categories.requestBook')}
-              </button>
+              </Link>
             </div>
           </div>
           

@@ -26,6 +26,7 @@ export const ar = {
   
   // HomePage
   home: {
+    searchCatalog: "البحث في فهرس الكتب",
     booksError: "تعذّر تحميل فهرس الكتب.",
     retry: "حاول مرة أخرى",
     badge: "مرحباً بك في مستقبل القراءة",

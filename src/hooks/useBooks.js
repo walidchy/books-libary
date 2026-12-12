@@ -4,7 +4,7 @@ import axios from 'axios';
 const pageSize = 40;
 const fields = 'key,title,author_name,cover_i,first_publish_year,subject,first_sentence,number_of_pages_median,ratings_average,ratings_count,publisher,isbn';
 
-export function useBooks() {
+export function useBooks(category = 'fiction') {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
@@ -29,7 +29,7 @@ export function useBooks() {
       const { data } = await axios.get('https://openlibrary.org/search.json', {
         signal,
         timeout: 12000,
-        params: { q: query || 'subject:fiction', offset: startIndex, limit: pageSize, fields },
+        params: { q: query, offset: startIndex, limit: pageSize, fields },
       });
       if (signal.aborted) return;
 
@@ -78,17 +78,19 @@ export function useBooks() {
     }
   }, []);
 
-  const query = searchTerm.trim();
+  const term = searchTerm.trim();
+  const query = category ? term || `subject:${category}` : '';
   useEffect(() => {
+    if (!query) return;
     const timer = setTimeout(() => {
       setActiveQuery(query);
       fetchPage(query);
-    }, query ? 300 : 0);
+    }, term ? 300 : 0);
     return () => {
       clearTimeout(timer);
       request.current?.abort();
     };
-  }, [query, fetchPage]);
+  }, [query, term, fetchPage]);
 
   const searching = loading || activeQuery !== query;
   const author = filterAuthor.trim().toLowerCase();

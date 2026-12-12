@@ -135,7 +135,7 @@ export const HomePage = ({
       </section>
 
       {/* Search Section */}
-      <section id="search-section" className="py-12 bg-gray-50/50 dark:bg-gray-900/50">
+      <section id="search-section" tabIndex={-1} aria-label={t('home.searchCatalog')} className="scroll-mt-16 bg-gray-50/50 py-12 dark:bg-gray-900/50 lg:scroll-mt-20">
         <div className="container-custom">
           <SearchBar 
             searchTerm={searchTerm}

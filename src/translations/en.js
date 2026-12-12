@@ -26,6 +26,7 @@ export const en = {
   
   // HomePage
   home: {
+    searchCatalog: "Search the book catalog",
     booksError: "The book catalog could not be loaded.",
     retry: "Try again",
     badge: "Welcome to the future of reading",

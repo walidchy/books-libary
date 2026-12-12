@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { BookOpenIcon, AcademicCapIcon, HeartIcon, RocketLaunchIcon, GlobeAltIcon, BeakerIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
 
+const MotionLink = motion.create(Link);
 const categoryIcons = {
   science: BeakerIcon,
   fiction: BookOpenIcon,
@@ -20,22 +22,23 @@ const categoryColors = {
   education: 'from-indigo-500 to-purple-500',
 };
 
-export const CategoryCard = ({ category, onCategorySelect }) => {
+export const CategoryCard = ({ category }) => {
   const [isHovered, setIsHovered] = useState(false);
   const IconComponent = categoryIcons[category.key] || BookOpenIcon;
   const gradientColor = categoryColors[category.key] || 'from-primary-500 to-accent-500';
   
   return (
-    <motion.div 
+    <MotionLink
+      to={`/categories?subject=${category.key}`}
+      aria-label={category.name}
       whileHover={{ scale: 1.05, rotate: [0, -2, 2, 0], transition: { duration: 0.3 } }}
       whileTap={{ scale: 0.95 }}
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      onClick={() => onCategorySelect(category.key)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative cursor-pointer card-interactive p-8 overflow-hidden rounded-2xl shadow-md hover:shadow-2xl"
+      className="card-interactive group relative block overflow-hidden rounded-2xl p-8 shadow-md hover:shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600"
     >
       {/* Background gradient on hover */}
       <div className={`absolute inset-0 bg-gradient-to-br ${gradientColor} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
@@ -78,18 +81,14 @@ export const CategoryCard = ({ category, onCategorySelect }) => {
             {category.description}
           </p>
           
-          {/* Stats badge */}
-          <div className="flex items-center justify-center gap-2">
-            <span className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-gradient-to-r ${gradientColor} bg-opacity-10 text-gray-700 dark:text-gray-300`}>
-              {category.count}
-            </span>
-            <ArrowRightIcon className={`h-4 w-4 text-gray-400 transform transition-all duration-300 ${isHovered ? 'translate-x-1 text-primary-600' : ''}`} />
+          <div className="flex justify-center">
+            <ArrowRightIcon aria-hidden="true" className={`h-4 w-4 text-gray-400 transform transition-all duration-300 rtl:rotate-180 ${isHovered ? 'translate-x-1 text-primary-600' : ''}`} />
           </div>
         </div>
       </div>
       
       {/* Hover indicator */}
       <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-primary-500 to-transparent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
-    </motion.div>
+    </MotionLink>
   );
 };

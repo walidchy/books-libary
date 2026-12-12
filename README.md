@@ -5,7 +5,7 @@ A modern, responsive digital library application built with React and Vite. Brow
 ## Features
 
 - 📚 Browse extensive book collection via Open Library API
-- 🔍 Advanced search and filtering capabilities
+- 🔍 Search the catalog, filter by author, or share a category link with paginated results
 - ❤️ Save favorite books
 - 📝 Create custom reading lists
 - 🌙 Dark/Light mode support
@@ -39,6 +39,8 @@ npm ci
 npm run dev
 ``
 4. Open your browser and visit `http://localhost:5173`
+
+Vercel uses `vercel.json` to open app routes such as `/categories?subject=science` directly. Other static hosts need an equivalent fallback to `index.html`.
 
 
 ## Project Structure
