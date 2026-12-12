@@ -18,15 +18,13 @@ function App() {
   const { 
     books, 
     loading, 
-    error, 
+    error,
+    retry,
+    loadingMore,
     searchTerm, 
     setSearchTerm, 
     filterAuthor, 
     setFilterAuthor,
-    currentCategory,
-    setCurrentCategory,
-    fetchBooks,
-    searchBooks,
     loadMoreBooks,
     hasMore,
     totalItems
@@ -51,31 +49,6 @@ function App() {
       }
     });
   };
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-gray-50 dark:from-background-dark dark:via-background-dark dark:to-gray-900">
-        <Header isDarkMode={isDarkMode} toggleDarkMode={toggleDarkMode} />
-        <main className="container-custom py-16">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="bg-error-light/10 dark:bg-error-dark/10 border border-error/20 rounded-2xl p-8">
-              <svg className="w-16 h-16 mx-auto mb-4 text-error" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Oops! Something went wrong</h2>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">{error}</p>
-              <button 
-                onClick={() => window.location.reload()} 
-                className="btn-primary"
-              >
-                Try Again
-              </button>
-            </div>
-          </div>
-        </main>
-      </div>
-    );
-  }
 
   return (
     <ReadingListsProvider>
@@ -103,7 +76,9 @@ function App() {
                     setFilterAuthor={setFilterAuthor}
                     favorites={favorites}
                     toggleFavorite={toggleFavorite}
-                    searchBooks={searchBooks}
+                    error={error}
+                    retry={retry}
+                    loadingMore={loadingMore}
                     loadMoreBooks={loadMoreBooks}
                     hasMore={hasMore}
                     totalItems={totalItems}
@@ -114,11 +89,8 @@ function App() {
                 path="/categories" 
                 element={
                   <CategoriesPage 
-                    books={books}
-                    loading={loading}
                     favorites={favorites}
                     toggleFavorite={toggleFavorite}
-                    setCurrentCategory={setCurrentCategory}
                   />
                 } 
               />

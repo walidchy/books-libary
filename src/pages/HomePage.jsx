@@ -16,12 +16,14 @@ export const HomePage = ({
   setFilterAuthor,
   favorites,
   toggleFavorite,
-  searchBooks,
+  error,
+  retry,
+  loadingMore,
   loadMoreBooks,
   hasMore,
   totalItems
 }) => {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const [sortBy, setSortBy] = useState('relevance');
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
@@ -137,10 +139,7 @@ export const HomePage = ({
         <div className="container-custom">
           <SearchBar 
             searchTerm={searchTerm}
-            onSearchChange={(value) => {
-              setSearchTerm(value);
-              searchBooks(value);
-            }}
+            onSearchChange={setSearchTerm}
             filterAuthor={filterAuthor}
             onAuthorFilterChange={setFilterAuthor}
           />
@@ -207,14 +206,14 @@ export const HomePage = ({
               </div>
 
               {/* Load More Button */}
-              {hasMore && books.length > 0 && (
+              {hasMore && !error && (
                 <div className="mt-12 text-center">
                   <button
                     onClick={loadMoreBooks}
-                    disabled={loading}
+                    disabled={loadingMore}
                     className="btn-primary inline-flex items-center gap-2"
                   >
-                    {loading ? (
+                    {loadingMore ? (
                       <>
                         <svg className="animate-spin h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
@@ -241,8 +240,15 @@ export const HomePage = ({
             </>
           )}
 
+          {error && (
+            <div className="mt-6 rounded-xl border border-red-300 px-4 py-5 text-center dark:border-red-900">
+              <p className="mb-3 text-red-800 dark:text-red-300" role="alert">{t('home.booksError')}</p>
+              <button type="button" className="btn-primary" onClick={retry}>{t('home.retry')}</button>
+            </div>
+          )}
+
           {/* Empty state */}
-          {!loading && books.length === 0 && (
+          {!loading && !error && books.length === 0 && (
             <div className="text-center py-20">
               <div className="inline-flex p-6 rounded-full bg-gray-100 dark:bg-gray-800 mb-6">
                 <BookOpenIcon className="h-12 w-12 text-gray-400" />
@@ -257,7 +263,6 @@ export const HomePage = ({
                 onClick={() => {
                   setSearchTerm('');
                   setFilterAuthor('');
-                  searchBooks('');
                 }}
                 className="btn-primary"
               >

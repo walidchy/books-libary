@@ -11,6 +11,9 @@ export const ar = {
   
   // Header
   header: {
+    navigation: "التنقل الرئيسي",
+    toggleMenu: "فتح أو إغلاق قائمة التنقل",
+    toggleLanguage: "تغيير اللغة",
     home: "الرئيسية",
     categories: "التصنيفات",
     favorites: "المفضلة",
@@ -23,6 +26,8 @@ export const ar = {
   
   // HomePage
   home: {
+    booksError: "تعذّر تحميل فهرس الكتب.",
+    retry: "حاول مرة أخرى",
     badge: "مرحباً بك في مستقبل القراءة",
     title: "اكتشف مغامرتك",
     titleHighlight: "القادمة الرائعة",

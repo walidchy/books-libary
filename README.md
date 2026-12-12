@@ -26,13 +26,13 @@ A modern, responsive digital library application built with React and Vite. Brow
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/your-username/digital-library.git
-cd digital-library
+git clone https://github.com/walidchy/books-libary.git
+cd books-libary
 ```
 
 2. Install dependencies:
 ```bash
-npm install
+npm ci
 ```
 3. Start the development server:
 ```bash

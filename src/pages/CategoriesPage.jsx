@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { CategoryCard } from '../components/CategoryCard';
 import { BookCard } from '../components/BookCard';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
-import { ArrowLeftIcon, Squares2X2Icon, ViewColumnsIcon, ListBulletIcon } from '@heroicons/react/24/outline';
+import { ArrowLeftIcon, Squares2X2Icon, ListBulletIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '../contexts/LanguageContext';
 import axios from 'axios';
 
-export const CategoriesPage = ({ books, loading, favorites, toggleFavorite }) => {
+export const CategoriesPage = ({ favorites, toggleFavorite }) => {
   const { t } = useLanguage();
   
   const categories = [
@@ -138,7 +138,7 @@ export const CategoriesPage = ({ books, loading, favorites, toggleFavorite }) =>
 
         {/* View Mode Toggle */}
         <div className="container-custom mt-8">
-          <div className="flex justify-between items-center mb-6">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <p className="text-gray-600 dark:text-gray-400">
               {t('categories.foundBooks').replace('{{count}}', categoryBooks.length)}
             </p>

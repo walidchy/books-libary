@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpenIcon, HeartIcon, GlobeAltIcon, SparklesIcon, ShieldCheckIcon, RocketLaunchIcon, UsersIcon, ChartBarIcon } from '@heroicons/react/24/outline';
+import { BookOpenIcon, HeartIcon, GlobeAltIcon, SparklesIcon, ShieldCheckIcon, RocketLaunchIcon, UsersIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '../contexts/LanguageContext';
 
 export const AboutPage = () => {

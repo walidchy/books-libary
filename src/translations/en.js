@@ -11,6 +11,9 @@ export const en = {
   
   // Header
   header: {
+    navigation: "Main navigation",
+    toggleMenu: "Toggle navigation menu",
+    toggleLanguage: "Switch language",
     home: "Home",
     categories: "Categories",
     favorites: "Favorites",
@@ -23,6 +26,8 @@ export const en = {
   
   // HomePage
   home: {
+    booksError: "The book catalog could not be loaded.",
+    retry: "Try again",
     badge: "Welcome to the future of reading",
     title: "Discover Your Next",
     titleHighlight: "Great Adventure",

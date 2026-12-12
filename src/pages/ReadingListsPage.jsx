@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useReadingLists } from '../contexts/ReadingListsContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { PlusIcon, BookOpenIcon, TrashIcon, PencilIcon } from '@heroicons/react/24/outline';
+import { PlusIcon, BookOpenIcon } from '@heroicons/react/24/outline';
 import { CreateListModal } from '../components/CreateListModal';
 import { ListCard } from '../components/ListCard';
 

@@ -14,7 +14,7 @@ export const SearchBar = ({ searchTerm, onSearchChange, filterAuthor, onAuthorFi
       className="w-full max-w-5xl mx-auto"
     >
       {/* Search container with glass morphism */}
-      <div className="glass rounded-2xl p-6 shadow-xl">
+      <div className="glass rounded-2xl p-3 shadow-xl sm:p-6">
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Title search */}
           <div className="flex-1 relative group">
@@ -100,13 +100,13 @@ export const SearchBar = ({ searchTerm, onSearchChange, filterAuthor, onAuthorFi
 
       {/* Active filters display */}
       {(searchTerm || filterAuthor) && (
-        <div className="mt-4 flex items-center gap-2 animate-fade-in">
+        <div className="mt-4 flex flex-wrap items-center gap-2 animate-fade-in">
           <span className="text-sm text-gray-500 dark:text-gray-400">Active filters:</span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex min-w-0 max-w-full flex-wrap gap-2">
             {searchTerm && (
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 text-sm">
                 <MagnifyingGlassIcon className="h-3 w-3" />
-                {searchTerm}
+                <span className="min-w-0 break-all">{searchTerm}</span>
                 <button
                   onClick={() => onSearchChange('')}
                   className="ml-1 hover:text-primary-900 dark:hover:text-primary-100"
@@ -118,7 +118,7 @@ export const SearchBar = ({ searchTerm, onSearchChange, filterAuthor, onAuthorFi
             {filterAuthor && (
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-accent-100 dark:bg-accent-900/30 text-accent-700 dark:text-accent-300 text-sm">
                 <UserIcon className="h-3 w-3" />
-                {filterAuthor}
+                <span className="min-w-0 break-all">{filterAuthor}</span>
                 <button
                   onClick={() => onAuthorFilterChange('')}
                   className="ml-1 hover:text-accent-900 dark:hover:text-accent-100"

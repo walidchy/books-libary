@@ -28,7 +28,7 @@ export const CreateListModal = ({ onClose }) => {
       ></div>
 
       {/* Modal */}
-      <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full p-6 animate-fade-up">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-4 shadow-2xl animate-fade-up sm:p-6 dark:bg-gray-800">
         {/* Close button */}
         <button
           onClick={onClose}
@@ -64,7 +64,7 @@ export const CreateListModal = ({ onClose }) => {
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t('lists.chooseIcon')}
             </label>
-            <div className="grid grid-cols-8 gap-2">
+            <div className="grid grid-cols-5 gap-2 min-[400px]:grid-cols-8">
               {EMOJI_OPTIONS.map((emoji) => (
                 <button
                   key={emoji}
