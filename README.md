@@ -13,6 +13,8 @@ A modern, responsive digital library application built with React and Vite. Brow
 - 📱 Fully responsive design
 - 📧 Contact form
 
+The homepage illustrations load separately from the catalog. They follow the system's reduced-motion preference.
+
 ## Tech Stack
 
 - **Frontend**: React 18, Vite
@@ -38,7 +40,7 @@ npm ci
 ```bash
 npm run dev
 ``
-4. Open your browser and visit `http://localhost:5173`
+4. Open your browser and visit `http://localhost:3000`
 
 Vercel uses `vercel.json` to open app routes such as `/categories?subject=science` directly. Other static hosts need an equivalent fallback to `index.html`.
 

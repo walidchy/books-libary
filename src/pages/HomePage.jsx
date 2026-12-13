@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { SearchBar } from '../components/SearchBar';
 import { BookCard } from '../components/BookCard';
 import { LoadingSkeleton } from '../components/LoadingSkeleton';
-import { HeroAnimations } from '../components/HeroAnimations';
 import { motion } from 'framer-motion';
 import { SparklesIcon, BookOpenIcon, HeartIcon, MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import { useLanguage } from '../contexts/LanguageContext';
+
+const HeroAnimations = lazy(() => import('../components/HeroAnimations')
+  .catch(() => ({ default: () => null })));
 
 export const HomePage = ({ 
   books, 
@@ -27,6 +29,15 @@ export const HomePage = ({
   const [sortBy, setSortBy] = useState('relevance');
   const [email, setEmail] = useState('');
   const [isSubscribed, setIsSubscribed] = useState(false);
+  const [showHeroAnimations, setShowHeroAnimations] = useState(false);
+
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setShowHeroAnimations(!motionPreference.matches);
+    update();
+    motionPreference.addEventListener('change', update);
+    return () => motionPreference.removeEventListener('change', update);
+  }, []);
   
   const sortedBooks = [...books].sort((a, b) => {
     switch (sortBy) {
@@ -54,12 +65,11 @@ export const HomePage = ({
         {/* Background gradient mesh */}
         <div className="absolute inset-0 gradient-mesh opacity-30"></div>
         
-        {/* Lottie Animations */}
-        <HeroAnimations />
+        {showHeroAnimations && <Suspense fallback={null}><HeroAnimations /></Suspense>}
         
         {/* Floating elements */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full blur-3xl opacity-20 animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-300 rounded-full blur-3xl opacity-20 animate-float animation-delay-400"></div>
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary-300 rounded-full blur-3xl opacity-20 animate-float motion-reduce:animate-none"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-300 rounded-full blur-3xl opacity-20 animate-float animation-delay-400 motion-reduce:animate-none"></div>
         
         <div className="container-custom relative z-10">
           <motion.div 

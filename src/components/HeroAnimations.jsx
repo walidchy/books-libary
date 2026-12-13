@@ -3,9 +3,9 @@ import Lottie from 'lottie-react';
 import animation1 from '../animations/animation1.json';
 import animation2 from '../animations/animation2.json';
 
-export const HeroAnimations = () => {
+export default function HeroAnimations() {
   return (
-    <>
+    <div aria-hidden="true" className="pointer-events-none">
       {/* First Animation - Top Left */}
       <div className="absolute left-0 md:left-10 top-10 w-32 h-32 md:w-40 md:h-40 opacity-30 md:opacity-40">
         <Lottie 
@@ -23,6 +23,6 @@ export const HeroAnimations = () => {
           className="w-full h-full"
         />
       </div>
-    </>
+    </div>
   );
-};
+}
