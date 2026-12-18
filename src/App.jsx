@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { HomePage } from './pages/HomePage';
 import { CategoriesPage } from './pages/CategoriesPage';
@@ -11,8 +11,10 @@ import ContactPage from './pages/ContactPage';
 import { useBooks } from './hooks/useBooks';
 import { useDarkMode } from './hooks/useDarkMode';
 import { ReadingListsProvider } from './contexts/ReadingListsContext';
+import { useLanguage } from './contexts/LanguageContext';
 
 function App() {
+  const { t } = useLanguage();
   const location = useLocation();
   useEffect(() => {
     if (location.pathname !== '/' || location.hash !== '#search-section') return;
@@ -125,6 +127,7 @@ function App() {
                 path="/contact" 
                 element={<ContactPage />} 
               />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </div>
         </main>
@@ -134,15 +137,15 @@ function App() {
           <div className="container-custom">
             <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               <p className="text-sm text-gray-600 dark:text-gray-400">
-                © 2024 Digital Library. All rights reserved.
+                © {new Date().getFullYear()} Digital Library
               </p>
               <div className="flex items-center gap-6">
-                <a href="#" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
-                  Privacy Policy
-                </a>
-                <a href="#" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
-                  Terms of Service
-                </a>
+                <Link to="/about" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+                  {t('header.about')}
+                </Link>
+                <Link to="/contact" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+                  {t('header.contact')}
+                </Link>
               </div>
             </div>
           </div>
