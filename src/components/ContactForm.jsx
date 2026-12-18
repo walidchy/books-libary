@@ -16,7 +16,7 @@ const ContactForm = () => {
     setStatus('loading');
     
     try {
-      await fetch("https://formsubmit.co/ajax/chyboubwalid@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/chyboubwalid@gmail.com", {
         method: "POST",
         headers: { 
           'Content-Type': 'application/json',
@@ -30,6 +30,10 @@ const ContactForm = () => {
         })
       });
       
+      const result = await response.json();
+      if (!response.ok || String(result.success) !== 'true') {
+        throw new Error('The contact service did not accept the message.');
+      }
       setStatus('success');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setStatus('idle'), 5000);

@@ -1,62 +1,33 @@
-# Digital Library
+# Books Library
 
-A modern, responsive digital library application built with React and Vite. Browse thousands of books, create reading lists, and manage your favorites with a beautiful, multilingual interface.
+Browse [the live library](https://books-libary-two.vercel.app/) or run your own copy. Search Open Library, filter by author, and organize books into favorites and reading lists. The interface supports English and Arabic.
 
-## Features
+## Start locally
 
-- 📚 Browse extensive book collection via Open Library API
-- 🔍 Search the catalog, filter by author, or share a category link with paginated results
-- ❤️ Save favorite books
-- 📝 Create custom reading lists
-- 🌙 Dark/Light mode support
-- 🌍 Multilingual support (English/Arabic)
-- 📱 Fully responsive design
-- 📧 Contact form
+Use Node.js 22 or 24, npm and Git. No API key or database is required.
 
-The homepage illustrations load separately from the catalog. They follow the system's reduced-motion preference.
-
-## Tech Stack
-
-- **Frontend**: React 18, Vite
-- **Styling**: Tailwind CSS
-- **Routing**: React Router DOM
-- **Icons**: Heroicons
-- **API**: Open Library API
-
-
-### Installation
-
-1. Clone the repository:
-```bash
+```sh
 git clone https://github.com/walidchy/books-libary.git
 cd books-libary
-```
-
-2. Install dependencies:
-```bash
 npm ci
-```
-3. Start the development server:
-```bash
 npm run dev
-``
-4. Open your browser and visit `http://localhost:3000`
-
-Vercel uses `vercel.json` to open app routes such as `/categories?subject=science` directly. Other static hosts need an equivalent fallback to `index.html`.
-
-
-## Project Structure
-
-```
-src/
-├── components/          # Reusable UI components
-├── pages/              # Page components
-├── hooks/              # Custom React hooks
-├── contexts/           # React context providers
-├── translations/       # Language files
-└── main.jsx           # Application entry point
 ```
 
+Open the address printed by Vite, normally http://localhost:3000. Search for a title, save a book and refresh to check that it stays in your list. Try the [science category](http://localhost:3000/categories?subject=science) to test a direct link.
 
+## Data and services
 
+- Catalog results and covers require access to Open Library. Favorites, lists and preferences belong to the current browser.
+- The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/components/ContactForm.jsx` and activate the new address.
 
+## Change and verify
+
+Routes are in `src/App.jsx`. Page components live in `src/pages/`, catalog fetching in `src/hooks/useBooks.js`, and both language dictionaries in `src/translations/`. Keep the dictionaries in sync.
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+Deploy `dist/` to a static host. Vercel uses the included `vercel.json`. Other hosts need a fallback to `index.html` for React Router deep links.
