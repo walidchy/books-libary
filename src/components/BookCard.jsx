@@ -1,3 +1,4 @@
+import { ListIcon } from '../components/ListIcon';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { HeartIcon, StarIcon, CalendarIcon, UserIcon, BookOpenIcon, EyeIcon, DocumentTextIcon, EllipsisVerticalIcon, XMarkIcon } from '@heroicons/react/24/outline';
@@ -157,7 +158,7 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
                   className="px-2 py-1 rounded-full bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm text-xs font-medium text-gray-700 dark:text-gray-300"
                   title={list.name}
                 >
-                  {list.icon}
+                  <ListIcon list={list} />
                 </span>
               ))}
               {bookLists.length > 3 && (

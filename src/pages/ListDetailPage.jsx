@@ -1,3 +1,4 @@
+import { ListIcon } from '../components/ListIcon';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useReadingLists } from '../contexts/ReadingListsContext';
@@ -65,7 +66,7 @@ export const ListDetailPage = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-4 mb-4">
-            <span className="text-5xl">{list.icon}</span>
+            <span className="text-5xl"><ListIcon list={list} /></span>
             <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
               {getListDisplayName()}
             </h1>

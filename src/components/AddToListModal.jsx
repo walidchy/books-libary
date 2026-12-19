@@ -1,3 +1,4 @@
+import { ListIcon } from '../components/ListIcon';
 import React, { useState } from 'react';
 import { useReadingLists } from '../contexts/ReadingListsContext';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -98,7 +99,7 @@ export const AddToListModal = ({ book, onClose }) => {
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="text-2xl">{list.icon}</span>
+                <span className="text-2xl"><ListIcon list={list} /></span>
                 <div className="text-left">
                   <p className="font-medium text-gray-900 dark:text-white">
                     {getListDisplayName(list)}

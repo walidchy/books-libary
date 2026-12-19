@@ -3,10 +3,10 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const ReadingListsContext = createContext();
 
 const DEFAULT_LISTS = [
-  { id: 'favorites', name: 'Favorites', icon: '❤️', isDefault: true, books: [] },
-  { id: 'want-to-read', name: 'Want to Read', icon: '📚', isDefault: true, books: [] },
-  { id: 'currently-reading', name: 'Currently Reading', icon: '📖', isDefault: true, books: [] },
-  { id: 'finished', name: 'Finished', icon: '✅', isDefault: true, books: [] }
+  { id: 'favorites', name: 'Favorites', icon: 'Favorites', isDefault: true, books: [] },
+  { id: 'want-to-read', name: 'Want to Read', icon: 'Books', isDefault: true, books: [] },
+  { id: 'currently-reading', name: 'Currently Reading', icon: 'Reading', isDefault: true, books: [] },
+  { id: 'finished', name: 'Finished', icon: 'Done', isDefault: true, books: [] }
 ];
 
 export const ReadingListsProvider = ({ children }) => {
@@ -28,7 +28,7 @@ export const ReadingListsProvider = ({ children }) => {
     localStorage.removeItem('favorites');
   }, [lists]);
 
-  const createList = (name, icon = '📋') => {
+  const createList = (name, icon = 'Bookmark') => {
     const newList = {
       id: `custom-${Date.now()}`,
       name,

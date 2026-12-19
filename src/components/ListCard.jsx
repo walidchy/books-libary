@@ -1,3 +1,4 @@
+import { ListIcon } from '../components/ListIcon';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -40,7 +41,7 @@ export const ListCard = ({ list, onEdit, onDelete, isEditing, onSaveEdit, onCanc
       >
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <span className="text-3xl">{list.icon}</span>
+            <span className="text-3xl"><ListIcon list={list} /></span>
             {isEditing ? (
               <input
                 type="text"

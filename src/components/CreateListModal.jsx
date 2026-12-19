@@ -1,20 +1,21 @@
+import { ListIcon, iconNames } from '../components/ListIcon';
 import React, { useState } from 'react';
 import { useReadingLists } from '../contexts/ReadingListsContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
-const EMOJI_OPTIONS = ['📚', '📖', '📕', '📗', '📘', '📙', '📓', '📔', '📒', '📑', '🔖', '🎯', '⭐', '💡', '🎨', '🌟'];
+
 
 export const CreateListModal = ({ onClose }) => {
   const { createList } = useReadingLists();
   const { t } = useLanguage();
   const [listName, setListName] = useState('');
-  const [selectedEmoji, setSelectedEmoji] = useState('📚');
+  const [selectedIcon, setSelectedIcon] = useState('Books');
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (listName.trim()) {
-      createList(listName.trim(), selectedEmoji);
+      createList(listName.trim(), selectedIcon);
       onClose();
     }
   };
@@ -59,24 +60,24 @@ export const CreateListModal = ({ onClose }) => {
             />
           </div>
 
-          {/* Emoji selector */}
+          {/* Icon selector */}
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
               {t('lists.chooseIcon')}
             </label>
             <div className="grid grid-cols-5 gap-2 min-[400px]:grid-cols-8">
-              {EMOJI_OPTIONS.map((emoji) => (
+              {iconNames.map((iconName) => (
                 <button
-                  key={emoji}
+                  key={iconName} aria-label={iconName} aria-pressed={selectedIcon === iconName}
                   type="button"
-                  onClick={() => setSelectedEmoji(emoji)}
+                  onClick={() => setSelectedIcon(iconName)}
                   className={`p-2 text-2xl rounded-lg transition-all ${
-                    selectedEmoji === emoji
+                    selectedIcon === iconName
                       ? 'bg-primary-100 dark:bg-primary-900/30 ring-2 ring-primary-500'
                       : 'hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
-                  {emoji}
+                  <ListIcon name={iconName} />
                 </button>
               ))}
             </div>
@@ -86,7 +87,7 @@ export const CreateListModal = ({ onClose }) => {
           <div className="bg-gray-50 dark:bg-gray-900/50 rounded-xl p-4">
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{t('lists.preview')}</p>
             <div className="flex items-center gap-3">
-              <span className="text-3xl">{selectedEmoji}</span>
+              <span className="text-3xl"><ListIcon name={selectedIcon} /></span>
               <span className="text-lg font-semibold text-gray-900 dark:text-white">
                 {listName || t('lists.yourListName')}
               </span>
