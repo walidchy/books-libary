@@ -2,6 +2,12 @@
 
 Browse [the live library](https://books-libary-two.vercel.app/) or run your own copy. Search Open Library, filter by author, and organize books into favorites and reading lists. The interface supports English and Arabic.
 
+## Build a reading list
+
+Select Science, save three titles with the heart controls and open **My Lists → Favorites**. Reload the page to check persistence, then switch to Arabic to compare reading direction.
+
+![Science results loaded from Open Library](docs/screenshots/catalog.webp)
+
 ## Start locally
 
 Use Node.js 22 or 24, npm and Git. No API key or database is required.
