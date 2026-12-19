@@ -50,13 +50,13 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="group card h-full flex flex-col relative overflow-hidden cursor-pointer shadow-lg hover:shadow-xl dark:shadow-none"
+        className="group card h-full flex flex-col relative overflow-hidden cursor-pointer shadow-sm hover:shadow-lg dark:shadow-none"
       >
         {/* Gradient overlay on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-primary-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-10"></div>
         
         {/* Image container */}
-        <div className="relative h-72 overflow-hidden bg-gray-100 dark:bg-gray-800">
+        <div className="relative h-72 overflow-hidden bg-[#edeade] dark:bg-gray-800">
           {/* Loading skeleton */}
           {!imageLoaded && !imageError && (
             <div className="absolute inset-0 skeleton"></div>
@@ -67,9 +67,9 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
             <img 
               src={book.coverUrl} 
               alt={book.title}
-              className={`w-full h-full object-cover transition-all duration-500 ${
+              className={`w-full h-full object-contain p-5 drop-shadow-lg transition-all duration-500 ${
                 imageLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-              } group-hover:scale-110`}
+              } group-hover:scale-105`}
               onLoad={() => setImageLoaded(true)}
               onError={() => {
                 setImageError(true);
@@ -93,7 +93,7 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
                   e.stopPropagation();
                   onRemoveFromList();
                 }}
-                className="p-2.5 bg-red-500 text-white backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200"
+                className="p-2.5 bg-red-500 text-white backdrop-blur-sm rounded-full shadow-sm hover:shadow-lg transform hover:scale-110 transition-all duration-200"
                 aria-label={t('lists.removeFromList')}
               >
                 <XMarkIcon className="h-5 w-5" />
@@ -106,7 +106,7 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
                     e.stopPropagation();
                     setShowAddToList(true);
                   }}
-                  className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200"
+                  className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-sm hover:shadow-lg transform hover:scale-110 transition-all duration-200"
                   aria-label={t('lists.addToList')}
                 >
                   <EllipsisVerticalIcon className="h-5 w-5 text-gray-600 dark:text-gray-300" />
@@ -119,7 +119,7 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
                       e.stopPropagation();
                       onFavorite(book);
                     }}
-                    className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200 group/btn"
+                    className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-sm hover:shadow-lg transform hover:scale-110 transition-all duration-200 group/btn"
                     aria-label={isFavorite ? t('book.removeFromFavorites') : t('book.addToFavorites')}
                   >
                     <div className="relative">
@@ -140,7 +140,7 @@ export const BookCard = ({ book, onFavorite, isFavorite, onRemoveFromList, showR
                 href={book.previewLink} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-200"
+                className="p-2.5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm rounded-full shadow-sm hover:shadow-lg transform hover:scale-110 transition-all duration-200"
                 aria-label={t('book.previewBook')}
               >
                 <EyeIcon className="h-5 w-5 text-gray-600 dark:text-gray-300" />

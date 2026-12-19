@@ -68,7 +68,7 @@ export const HomePage = ({
       </section>
 
       {/* Search Section */}
-      <section id="search-section" tabIndex={-1} aria-label={t('home.searchCatalog')} className="scroll-mt-16 bg-gray-50/50 py-12 dark:bg-gray-900/50 lg:scroll-mt-20">
+      <section id="search-section" tabIndex={-1} aria-label={t('home.searchCatalog')} className="scroll-mt-16 py-6 lg:scroll-mt-20">
         <div className="container-custom">
           <SearchBar 
             searchTerm={searchTerm}
@@ -80,7 +80,7 @@ export const HomePage = ({
       </section>
 
       {/* Books Grid Section */}
-      <section className="py-16">
+      <section className="pt-4 pb-16">
         <div className="container-custom">
           {loading ? (
             <LoadingSkeleton />
@@ -90,7 +90,7 @@ export const HomePage = ({
               {books.length > 0 && (
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                    <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white">
                       {searchTerm || filterAuthor ? t('home.searchResults') : t('home.featuredBooks')}
                     </h2>
                     <p className="text-gray-600 dark:text-gray-400 mt-1">
@@ -126,7 +126,7 @@ export const HomePage = ({
                 {sortedBooks.map((book, index) => (
                   <div
                     key={book.key}
-                    className="animate-fade-up"
+                    className="motion-safe:animate-fade-up"
                     style={{ animationDelay: `${index * 50}ms` }}
                   >
                     <BookCard 

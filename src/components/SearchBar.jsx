@@ -8,13 +8,13 @@ export const SearchBar = ({ searchTerm, onSearchChange, filterAuthor, onAuthorFi
 
   return (
     <motion.div 
-      initial={{ y: 50, opacity: 0 }}
+      initial={false}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, type: 'spring', bounce: 0.4 }}
-      className="w-full max-w-5xl mx-auto"
+      className="w-full mx-auto"
     >
       {/* Search container with glass morphism */}
-      <div className="glass rounded-2xl p-3 shadow-xl sm:p-6">
+      <div className="rounded-2xl p-4 sm:p-6 shadow-sm border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900">
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Title search */}
           <div className="flex-1 relative group">
