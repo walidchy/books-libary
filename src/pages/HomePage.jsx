@@ -98,15 +98,15 @@ export const HomePage = ({
                     </p>
                   </div>
                   <div className="flex gap-2 items-center">
-                    <select
+                    <select aria-label={t('home.sortBy')}
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
                       className="px-3 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all"
                     >
                       <option value="relevance">{t('home.sortBy') || 'Sort By'}</option>
-                      <option value="title">Title</option>
-                      <option value="author">Author</option>
-                      <option value="year">Year (Newest)</option>
+                      <option value="title">{t('home.sortTitle')}</option>
+                      <option value="author">{t('home.sortAuthor')}</option>
+                      <option value="year">{t('home.sortYear')}</option>
                     </select>
                     <button 
                       onClick={() => document.getElementById('search-section').scrollIntoView({ behavior: 'smooth' })}

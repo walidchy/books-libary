@@ -64,3 +64,12 @@
   .library-intro { grid-template-columns: 100%; gap: 2rem; padding: 1.6rem; }
   .classics { width: min(92%, 23rem); margin: auto; }
 }
+
+[dir="rtl"] .library-intro h1 { font-family: inherit; line-height: 1.4; }
+[dir="rtl"] .library-intro em { font-style: normal; }
+.library-intro :focus-visible { outline: 3px solid white; outline-offset: 4px; }
+@media (max-width: 460px) {
+  .library-intro h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+  .library-intro .flex { gap: 1rem; }
+  .library-action { padding-inline: 1rem; }
+}
