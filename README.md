@@ -2,6 +2,10 @@
 
 Browse [the live library](https://books-libary-two.vercel.app/) or run your own copy. Search Open Library, filter by author, and organize books into favorites and reading lists. The interface supports English and Arabic.
 
+![Library home and classics shelf](docs/screenshots/shelf.webp)
+
+Choose a cover on the shelf to search for that title and reset the author filter. Use **Search books** to move straight to the search fields. The three cover designs are illustrations for navigation. Result cards use covers from Open Library when available.
+
 ## Build a reading list
 
 Select Science, save three titles with the heart controls and open **My Lists → Favorites**. Reload the page to check persistence, then switch to Arabic to compare reading direction.
