@@ -26,6 +26,12 @@ Open the address printed by Vite, normally http://localhost:3000. Search for a t
 - Catalog results and covers require access to Open Library. Favorites, lists and preferences belong to the current browser.
 - The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/components/ContactForm.jsx` and activate the new address.
 
+## Check saved books
+
+The heart button and the Favorites list share one collection in `readingLists`. Older standalone favorites are merged by Open Library key on first load. To verify the migration, reload after saving a title, remove it from Favorites and reload again. The removed title should stay absent.
+
+[Favorites after reload](https://walidchyboub.com/projects/books-library/#screen/4)
+
 ## Change and verify
 
 Routes are in `src/App.jsx`. Page components live in `src/pages/`, catalog fetching in `src/hooks/useBooks.js`, and both language dictionaries in `src/translations/`. Keep the dictionaries in sync.
