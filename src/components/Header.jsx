@@ -60,12 +60,11 @@ export const Header = ({ isDarkMode, toggleDarkMode }) => {
               className="group flex min-w-0 items-center gap-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <div className="relative shrink-0">
-                <div className="absolute inset-0 bg-primary-400 blur-xl opacity-50 group-hover:opacity-75 transition-opacity"></div>
-                <BookOpenIcon className="relative h-8 w-8 md:h-10 md:w-10 text-primary-600 transform group-hover:scale-110 transition-transform" />
+              <div className="shrink-0 bg-primary-800 p-2 rounded-xl">
+                <BookOpenIcon className="h-6 w-6 text-[#ffdb98]" />
               </div>
               <div>
-                <span className="block text-sm font-bold leading-tight gradient-text min-[380px]:text-lg lg:text-xl">
+                <span className="block text-sm font-bold leading-tight font-serif text-primary-900 dark:text-white min-[380px]:text-lg lg:text-2xl">
                   {language === 'ar' ? 'المكتبة الرقمية' : 'Digital Library'}
                 </span>
               </div>
@@ -78,7 +77,7 @@ export const Header = ({ isDarkMode, toggleDarkMode }) => {
                   key={path}
                   to={path}
                   aria-current={isActiveRoute(path) ? 'page' : undefined}
-                  className={`relative px-4 py-2 rounded-xl flex items-center space-x-2 rtl:space-x-reverse transition-all duration-200 ${
+                  className={`relative px-3 py-3 rounded-lg flex items-center space-x-2 rtl:space-x-reverse transition-all duration-200 ${
                     isActiveRoute(path)
                       ? 'text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/20'
                       : 'text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-gray-50 dark:hover:bg-gray-800'

@@ -8,19 +8,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Primary color - Blue
+        // Primary color - evergreen
         primary: {
-          50: '#E6F2FF',
-          100: '#CCE5FF',
-          200: '#99CBFF',
-          300: '#66B1FF',
-          400: '#3397FF',
-          500: '#4A90E2',
-          DEFAULT: '#4A90E2',
-          600: '#3A7BC8',
-          700: '#2A66AE',
-          800: '#1A5194',
-          900: '#0A3C7A',
+          50: '#edf7f2',
+          100: '#d8eee4',
+          200: '#b2ddcd',
+          300: '#88c8b0',
+          400: '#65b39a',
+          500: '#207763',
+          DEFAULT: '#207763',
+          600: '#156553',
+          700: '#115343',
+          800: '#103e39',
+          900: '#0c332d',
         },
         // Secondary/Accent color - Teal
         accent: {
@@ -38,8 +38,8 @@ export default {
         },
         // Background colors
         background: {
-          light: '#F9F9FB',
-          DEFAULT: '#F9F9FB',
+          light: '#faf8f1',
+          DEFAULT: '#faf8f1',
           dark: '#1C1E26',
           darkSecondary: '#2A2D3E',
         },
