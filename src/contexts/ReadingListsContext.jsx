@@ -12,24 +12,20 @@ const DEFAULT_LISTS = [
 export const ReadingListsProvider = ({ children }) => {
   const [lists, setLists] = useState(() => {
     const saved = localStorage.getItem('readingLists');
-    if (saved) {
-      return JSON.parse(saved);
-    }
-    
-    // Migrate existing favorites
-    const existingFavorites = localStorage.getItem('favorites');
-    if (existingFavorites) {
-      const favoritesData = JSON.parse(existingFavorites);
-      const defaultListsWithFavorites = [...DEFAULT_LISTS];
-      defaultListsWithFavorites[0].books = favoritesData;
-      return defaultListsWithFavorites;
-    }
-    
-    return DEFAULT_LISTS;
+    const stored = saved ? JSON.parse(saved) : DEFAULT_LISTS;
+    // Old versions wrote card hearts independently of the reading list.
+    const legacy = JSON.parse(localStorage.getItem('favorites') || '[]');
+    if (!legacy.length) return stored;
+    return stored.map(list => {
+      if (list.id !== 'favorites') return list;
+      const books = new Map([...legacy, ...list.books].map(book => [book.key, book]));
+      return { ...list, books: [...books.values()] };
+    });
   });
 
   useEffect(() => {
     localStorage.setItem('readingLists', JSON.stringify(lists));
+    localStorage.removeItem('favorites');
   }, [lists]);
 
   const createList = (name, icon = '📋') => {

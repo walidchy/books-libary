@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { HomePage } from './pages/HomePage';
@@ -10,10 +10,14 @@ import { ListDetailPage } from './pages/ListDetailPage';
 import ContactPage from './pages/ContactPage';
 import { useBooks } from './hooks/useBooks';
 import { useDarkMode } from './hooks/useDarkMode';
-import { ReadingListsProvider } from './contexts/ReadingListsContext';
+import { ReadingListsProvider, useReadingLists } from './contexts/ReadingListsContext';
 import { useLanguage } from './contexts/LanguageContext';
 
 function App() {
+  return <ReadingListsProvider><Library /></ReadingListsProvider>;
+}
+
+function Library() {
   const { t } = useLanguage();
   const location = useLocation();
   useEffect(() => {
@@ -38,28 +42,14 @@ function App() {
     totalItems
   } = useBooks();
 
-  const [favorites, setFavorites] = useState(() => {
-    const saved = localStorage.getItem('favorites');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('favorites', JSON.stringify(favorites));
-  }, [favorites]);
-
-  const toggleFavorite = (book) => {
-    setFavorites(prev => {
-      const isCurrentlyFavorite = prev.some(fav => fav.key === book.key);
-      if (isCurrentlyFavorite) {
-        return prev.filter(fav => fav.key !== book.key);
-      } else {
-        return [...prev, book];
-      }
-    });
+  const { lists, addBookToList, removeBookFromList, isBookInList } = useReadingLists();
+  const favorites = lists.find(list => list.id === 'favorites')?.books ?? [];
+  const toggleFavorite = book => {
+    if (isBookInList('favorites', book.key)) removeBookFromList('favorites', book.key);
+    else addBookToList('favorites', book);
   };
 
   return (
-    <ReadingListsProvider>
       <div className="min-h-screen bg-gradient-to-br from-background via-background to-gray-50 dark:from-background-dark dark:via-background-dark dark:to-gray-900">
         {/* Background decoration */}
         <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -151,7 +141,6 @@ function App() {
           </div>
         </footer>
       </div>
-    </ReadingListsProvider>
   );
 }
 
