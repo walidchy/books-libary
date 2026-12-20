@@ -1,0 +1,55 @@
+# Books Library
+
+Browse [the live library](https://books-libary-two.vercel.app/) or run your own copy. Search Open Library, filter by author, and organize books into favorites and reading lists. The interface supports English and Arabic.
+
+![Library home and search controls](docs/screenshots/shelf.webp)
+
+Use **Search books** to focus the title field. Try **Jane Austen** in the author field and **Emma** in the title field. The catalog searches both together. Selecting a classic shortcut resets the author filter.
+
+The illustrated book is an inline SVG. Its clouds and birds move briefly on entry when motion is enabled.
+
+## Build a reading list
+
+Select Science, save three titles with the heart controls and open **My Lists → Favorites**. Reload the page to check persistence, then switch to Arabic to compare reading direction.
+
+![Science results loaded from Open Library](docs/screenshots/catalog.webp)
+
+## Start locally
+
+Use Node.js 22 or 24, npm and Git. No API key or database is required.
+
+```sh
+git clone https://github.com/walidchy/books-libary.git
+cd books-libary
+npm ci
+npm run dev
+```
+
+Open the address printed by Vite, normally http://localhost:3000. Search for a title, save a book and refresh to check that it stays in your list. Try the [science category](http://localhost:3000/categories?subject=science) to test a direct link.
+
+## Data and services
+
+- Catalog results and covers require access to Open Library. Favorites, lists and preferences belong to the current browser.
+- The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/components/ContactForm.jsx` and activate the new address.
+
+## Check saved books
+
+If storage is disabled, full or unreadable, the library warns you that changes may only last until reload. Keep the original browser data when troubleshooting a failed restore.
+
+
+The heart button and the Favorites list share one collection in `readingLists`. Older standalone favorites are merged by Open Library key on first load. To verify the migration, reload after saving a title, remove it from Favorites and reload again. The removed title should stay absent.
+
+[Favorites after reload](https://walidchyboub.com/projects/books-library/#screen/4)
+
+## Change and verify
+
+Routes are in `src/App.jsx`. Page components live in `src/pages/`, catalog fetching in `src/hooks/useBooks.js`, and both language dictionaries in `src/translations/`. Keep the dictionaries in sync.
+
+```sh
+npm run lint
+node --test
+npm run build
+npm run preview
+```
+
+Deploy `dist/` to a static host. Vercel uses the included `vercel.json`. Other hosts need a fallback to `index.html` for React Router deep links.
