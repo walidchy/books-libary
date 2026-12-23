@@ -6,7 +6,7 @@ Browse [the live library](https://books-libary-two.vercel.app/) or run your own 
 
 Use **Search books** to focus the title field. Try **Jane Austen** in the author field and **Emma** in the title field. The catalog searches both together. Selecting a classic shortcut resets the author filter.
 
-The illustrated book is an inline SVG. Its clouds and birds move briefly on entry when motion is enabled.
+Books stand on shelves and turn to show their pages when you point at them. A book without a cover in Open Library gets a cloth binding with its title. The illustrated book on the home page is an inline SVG.
 
 ## Build a reading list
 
@@ -30,7 +30,8 @@ Open the address printed by Vite, normally http://localhost:3000. Search for a t
 ## Data and services
 
 - Catalog results and covers require access to Open Library. Favorites, lists and preferences belong to the current browser.
-- The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/components/ContactForm.jsx` and activate the new address.
+- The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/pages/ContactPage.jsx` and activate the new address.
+- Fonts (Fraunces, Figtree and Noto for Arabic) ship with the app, so no request goes to a font service.
 
 ## Check saved books
 
@@ -43,7 +44,9 @@ The heart button and the Favorites list share one collection in `readingLists`. 
 
 ## Change and verify
 
-Routes are in `src/App.jsx`. Page components live in `src/pages/`, catalog fetching in `src/hooks/useBooks.js`, and both language dictionaries in `src/translations/`. Keep the dictionaries in sync.
+Routes are in `src/App.jsx`. Page components live in `src/pages/`, catalog fetching in `src/hooks/useBooks.js`, and both language dictionaries in `src/translations/`. The tests check that the dictionaries match.
+
+Colours, type and components are in `src/index.css`. The palette is a set of CSS variables, once for light and once for dark. `src/components/Book.jsx` draws a single book, `Shelf.jsx` a row of them.
 
 ```sh
 npm run lint
