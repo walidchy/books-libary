@@ -1,253 +1,63 @@
 export const ar = {
-  // Common
-  common: {
-    cancel: "إلغاء",
-    done: "تم",
-    save: "حفظ",
-    delete: "حذف",
-    edit: "تعديل",
-    create: "إنشاء"
-  },
-  
-  // Header
+  common: { cancel: 'إلغاء', done: 'تم', close: 'إغلاق', save: 'حفظ', retry: 'حاول مرة أخرى', loading: 'جارٍ التحميل' },
   header: {
-    navigation: "التنقل الرئيسي",
-    toggleMenu: "فتح أو إغلاق قائمة التنقل",
-    toggleLanguage: "تغيير اللغة",
-    home: "الرئيسية",
-    categories: "التصنيفات",
-    favorites: "المفضلة",
-    myLists: "قوائمي",
-    about: "حول",
-    contact: "اتصل بنا",
-    darkMode: "الوضع الداكن",
-    lightMode: "الوضع الفاتح"
+    navigation: 'التنقل الرئيسي', toggleMenu: 'القائمة', toggleLanguage: 'التبديل إلى الإنجليزية',
+    home: 'الرئيسية', categories: 'التصنيفات', favorites: 'المفضلة', myLists: 'قوائمي', about: 'حول الموقع', contact: 'تواصل',
+    darkMode: 'الوضع الداكن', lightMode: 'الوضع الفاتح', skip: 'انتقل إلى المحتوى',
   },
-  
-  // HomePage
+  footer: { data: 'العناوين والأغلفة من', made: 'من تطوير Walid Chyboub' },
+  storage: { unavailable: 'هذا المتصفح لا يحفظ البيانات. ستضيع تغييراتك عند إعادة تحميل الصفحة.' },
   home: {
-    searchCatalog: "البحث في فهرس الكتب",
-    booksError: "تعذّر تحميل فهرس الكتب.",
-    retry: "حاول مرة أخرى",
-    badge: "مجموعة المكتبة المفتوحة",
-    title: "اكتشف كتابك",
-    titleHighlight: "القادم",
-    subtitle: "ابحث بالعنوان أو باسم المؤلف، واحفظ كتبك المفضلة وأنشئ قائمة القراءة الخاصة بك.",
-    startExploring: "ابحث عن كتاب",
-    learnMore: "اعرف المزيد",
-    booksAvailable: "الكتب المتاحة",
-    yourFavorites: "مفضلاتك",
-    categories: "التصنيفات",
-    searchResults: "نتائج البحث",
-    featuredBooks: "الكتب المميزة",
-    showing: "عرض",
-    book: "كتاب",
-    books: "كتب",
-    sortTitle: "العنوان",
-    sortAuthor: "المؤلف",
-    sortYear: "الأحدث",
-    sortBy: "ترتيب حسب",
-    filter: "تصفية",
-    loadMore: "تحميل المزيد من الكتب",
-    loading: "جاري التحميل...",
-    showingOf: "عرض {{current}} من {{total}} كتاب",
-    noBooksFound: "لم يتم العثور على كتب",
-    noBooksMessage: "لم نتمكن من العثور على أي كتب تطابق معايير البحث الخاصة بك. حاول تعديل المرشحات أو مصطلحات البحث.",
-    clearFilters: "مسح المرشحات",
-    stayUpdated: "ابق على اطلاع",
-    newsletterMessage: "احصل على إشعارات حول الكتب الجديدة ومقابلات المؤلفين وتوصيات القراءة الحصرية.",
-    enterEmail: "أدخل بريدك الإلكتروني",
-    subscribe: "اشترك"
+    badge: 'مجموعة المكتبة المفتوحة', title: 'اكتشف كتابك', titleHighlight: 'القادم.',
+    subtitle: 'ابحث بالعنوان أو المؤلف، واحفظ كتبك المفضلة وأنشئ قوائم للقراءة. لا حاجة إلى حساب.',
+    startExploring: 'ابحث عن كتاب', browse: 'تصفح التصنيفات', searchCatalog: 'البحث في الفهرس',
+    searchResults: 'نتائج البحث', featuredBooks: 'روايات للبداية',
+    showingOf: '{{current}} من {{total}} كتاب', sortBy: 'الترتيب', sortRelevance: 'الأقرب', sortTitle: 'العنوان', sortAuthor: 'المؤلف', sortYear: 'الأحدث',
+    loadMore: 'المزيد من الكتب', booksError: 'لم تستجب المكتبة المفتوحة. تحقق من اتصالك وحاول مرة أخرى.',
+    noBooksFound: 'لا توجد كتب تطابق هذا البحث', noBooksMessage: 'راجع الكتابة أو ابحث بكلمات أقل.', clearFilters: 'مسح البحث',
+    classics: 'أو ابدأ بكتاب كلاسيكي',
   },
-  
-  // SearchBar
   search: {
-    searchByTitle: "البحث عن الكتب بالعنوان...",
-    filterByAuthor: "تصفية حسب المؤلف...",
-    clearSearch: "مسح البحث",
-    clearAuthorFilter: "مسح تصفية المؤلف",
-    quickFilters: "مرشحات سريعة:",
-    activeFilters: "المرشحات النشطة:",
-    fiction: "خيال",
-    science: "علوم",
-    history: "تاريخ",
-    romance: "رومانسية"
+    searchByTitle: 'العنوان أو كلمة', filterByAuthor: 'المؤلف', clearSearch: 'مسح العنوان', clearAuthorFilter: 'مسح المؤلف',
+    quickFilters: 'المواضيع', fiction: 'روايات', science: 'علوم', history: 'تاريخ', romance: 'رومانسية',
   },
-  
-  // BookCard
   book: {
-    by: "بواسطة",
-    firstPublished: "نُشر لأول مرة:",
-    published: "نُشر:",
-    pages: "صفحة",
-    noRatingsYet: "لا توجد تقييمات بعد",
-    quickView: "عرض سريع",
-    viewDetails: "عرض التفاصيل",
-    save: "حفظ",
-    saved: "محفوظ",
-    removeFromFavorites: "إزالة من المفضلة",
-    addToFavorites: "إضافة إلى المفضلة",
-    previewBook: "معاينة الكتاب"
+    pages: 'صفحة', rating: 'التقييم {{rating}} من 5 حسب {{count}} قارئ', viewDetails: 'افتح في المكتبة المفتوحة',
+    removeFromFavorites: 'إزالة من المفضلة', addToFavorites: 'إضافة إلى المفضلة', unknownAuthor: 'مؤلف غير معروف',
   },
-  
-  // Categories
   categories: {
-    title: "تصنيفات الكتب",
-    subtitle: "استكشف مجموعتنا المتنوعة من الكتب عبر مختلف الأنواع",
-    browseByCategory: "تصفح حسب التصنيف",
-    browseCategory: "تصفح {{category}}",
-    viewAll: "عرض الكل",
-    fiction: "خيال",
-    science: "علوم",
-    history: "تاريخ",
-    biography: "سيرة ذاتية",
-    technology: "تكنولوجيا",
-    philosophy: "فلسفة",
-    poetry: "شعر",
-    art: "فن",
-    romance: "رومانسية",
-    education: "تعليم",
-    fictionDesc: "اغمر نفسك في القصص الآسرة",
-    scienceDesc: "استكشف عجائب الاكتشاف العلمي",
-    historyDesc: "سافر عبر الزمن والحضارات",
-    biographyDesc: "اقرأ قصص حياة ملهمة لأشخاص رائعين",
-    technologyDesc: "أحدث الابتكارات والاتجاهات الرقمية",
-    philosophyDesc: "استكشف الأفكار العميقة وطرق التفكير",
-    poetryDesc: "اختبر جمال الكلمات والعواطف",
-    artDesc: "قدّر الإبداع بجميع أشكاله",
-    romanceDesc: "قصص حب تلمس القلب",
-    educationDesc: "موارد التعلم والمواد الأكاديمية",
-    exploreCollection: "استكشف مجموعتنا المتنوعة من الكتب المنظمة حسب الفئات. ابحث عن ما تبحث عنه بالضبط.",
-    backToCategories: "العودة إلى التصنيفات",
-    books: "كتب",
-    foundBooks: "تم العثور على {{count}} كتاب",
-    noBooksFound: "لم يتم العثور على كتب",
-    noBooksInCategory: "لم نتمكن من العثور على أي كتب في هذه الفئة. جرب استكشاف فئات أخرى.",
-    browseOtherCategories: "تصفح فئات أخرى",
-    cantFindBook: "لا تجد ما تبحث عنه؟",
-    cantFindBookDesc: "استخدم البحث المتقدم للعثور على الكتب حسب العنوان أو المؤلف أو الكلمات المفتاحية. مجموعتنا تنمو باستمرار!",
-    advancedSearch: "البحث المتقدم",
-    requestBook: "طلب كتاب"
+    title: 'اختر موضوعًا', subtitle: 'ستة رفوف من المكتبة المفتوحة. افتح رفًا لترى كتبه.',
+    fiction: 'روايات', science: 'علوم', history: 'تاريخ', technology: 'تكنولوجيا', romance: 'رومانسية', education: 'تعليم',
+    fictionDesc: 'روايات وقصص قصيرة', scienceDesc: 'الأحياء والفيزياء والطبيعة', historyDesc: 'أشخاص وأماكن من الماضي',
+    technologyDesc: 'الحوسبة والهندسة', romanceDesc: 'قصص حب', educationDesc: 'التعليم والتعلم',
+    back: 'كل المواضيع', loaded: '{{count}} كتاب على هذا الرف', gridView: 'عرض الرف', listView: 'عرض القائمة',
+    noBooksFound: 'هذا الرف فارغ الآن', browseOther: 'اختر موضوعًا آخر',
+    cantFindBook: 'هل تبحث عن كتاب معين؟', cantFindBookDesc: 'ابحث في الفهرس كله بالعنوان أو المؤلف أو كليهما.', search: 'ابحث في الفهرس',
   },
-  
-  // Favorites
-  favorites: {
-    title: "كتبك المفضلة",
-    subtitle: "الكتب التي حفظتها للقراءة لاحقاً",
-    noFavorites: "لا توجد مفضلات بعد",
-    noFavoritesMessage: "ابدأ الاستكشاف واحفظ الكتب التي تحبها لتراها هنا.",
-    startExploring: "ابدأ الاستكشاف",
-    removeFromFavorites: "إزالة من المفضلة"
-  },
-  
-  // About
   about: {
-    title: "حول المكتبة الرقمية",
-    subtitle: "بوابتك إلى المعرفة والقصص اللامحدودة",
-    aboutUs: "من نحن",
-    welcomeTo: "مرحباً بك في",
-    appName: "المكتبة الرقمية",
-    tagline: "بوابتك إلى عالم من المعرفة والاستكشاف الأدبي. نحن متحمسون لجعل الكتب في متناول الجميع.",
-    stats: {
-      booksAvailable: "الكتب المتاحة",
-      activeReaders: "القراء النشطون",
-      categories: "الفئات",
-      userRating: "تقييم المستخدم"
-    },
-    whyChoose: "لماذا تختار",
+    title: 'مكان هادئ لتتبع ما تقرأ.',
+    intro: 'تبحث المكتبة الرقمية في المكتبة المفتوحة، وهي فهرس مجاني يديره أرشيف الإنترنت، وتساعدك على ترتيب ما تجده في قوائم للقراءة.',
+    how: 'كيف تعمل',
     features: {
-      extensiveCollection: {
-        title: "مجموعة واسعة",
-        description: "الوصول إلى آلاف الكتب عبر مختلف الأنواع والفئات."
-      },
-      personalLibrary: {
-        title: "مكتبة شخصية",
-        description: "احفظ كتبك المفضلة وأنشئ مجموعتك الرقمية الخاصة."
-      },
-      openLibrary: {
-        title: "تكامل المكتبة المفتوحة",
-        description: "مدعوم بواجهة برمجة تطبيقات المكتبة المفتوحة، مما يوفر معلومات موثوقة ومحدثة."
-      },
-      modernExperience: {
-        title: "تجربة حديثة",
-        description: "تصميم نظيف ومتجاوب مع دعم الوضع الداكن للقراءة المريحة."
-      }
+      search: { title: 'بحث بالعنوان والمؤلف معًا', description: 'اكتب في حقل واحد أو في الاثنين. يبحث الفهرس عن الكتب التي تطابق كل ما كتبته.' },
+      lists: { title: 'قوائمك تبقى على جهازك', description: 'تُحفظ المفضلة والقوائم في هذا المتصفح. لا يُرسل شيء إلى خادم ولا حاجة إلى حساب.' },
+      languages: { title: 'العربية والإنجليزية', description: 'تتغير لغة الواجهة واتجاهها بالكامل، ويتذكر الموقع اختيارك.' },
     },
-    ourMission: "مهمتنا",
-    missionText: "نؤمن بقوة الكتب في إلهام وتعليم وتحويل الحياة. مهمتنا هي إنشاء تجربة مكتبة رقمية سلسة تشجع على الاستكشاف والتعلم مدى الحياة. من خلال الاستفادة من التكنولوجيا والتصميم الحديث، نقوم ببناء منصة تجعل اكتشاف الكتب والاستمتاع بها أسهل من أي وقت مضى.",
-    coreValues: "قيمنا الأساسية",
-    values: {
-      privacy: {
-        title: "الخصوصية أولاً",
-        description: "تفضيلات القراءة والبيانات الخاصة بك محمية دائمًا."
-      },
-      innovation: {
-        title: "الابتكار",
-        description: "التحسين المستمر لتوفير أفضل تجربة قراءة."
-      },
-      community: {
-        title: "المجتمع",
-        description: "بناء مجتمع عالمي من القراء المتحمسين."
-      }
-    },
-    builtWith: "مبني بتقنية حديثة",
-    technologies: {
-      react: "إطار العمل الأمامي",
-      tailwind: "التصميم",
-      openLibrary: "بيانات الكتب",
-      vite: "أداة البناء"
-    },
-    readyToStart: "هل أنت مستعد لبدء رحلة القراءة الخاصة بك؟",
-    readyDescription: "انضم إلى آلاف القراء الذين اكتشفوا كتابهم المفضل التالي مع المكتبة الرقمية.",
-    browseBooks: "تصفح الكتب",
-    exploreCategories: "استكشف الفئات",
-    getInTouch: "تواصل معنا",
-    contactMessage: "هل لديك أسئلة أو اقتراحات أو ملاحظات؟ نحب أن نسمع منك!",
-    contactUs: "اتصل بنا",
-    contact: {
-      title: "اتصل بنا",
-      subtitle: "تواصل مع وليد",
-      name: "الاسم",
-      namePlaceholder: "اسمك",
-      email: "البريد الإلكتروني",
-      emailPlaceholder: "your.email@example.com",
-      message: "الرسالة",
-      messagePlaceholder: "رسالتك",
-      sendMessage: "إرسال الرسالة"
-    }
+    built: 'الأدوات', builtText: 'React وReact Router وTailwind CSS وVite. بيانات الكتب من واجهة المكتبة المفتوحة.',
+    source: 'الشيفرة على GitHub', browse: 'ابدأ بالفهرس',
   },
-  
-  // Reading Lists
+  contact: {
+    title: 'أخبرني بما ينقص.', subtitle: 'خطأ، أو كتاب لا يظهر، أو فكرة. أقرأ كل الرسائل.',
+    name: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة', messagePlaceholder: 'ماذا حدث؟ وماذا كنت تتوقع؟',
+    send: 'إرسال الرسالة', sending: 'جارٍ الإرسال', sent: 'تم إرسال الرسالة', sentText: 'شكرًا لك. سأجيب عبر البريد الإلكتروني.',
+    failed: 'لم تُرسل الرسالة. حاول مرة أخرى أو اكتب إلى chyboubwalid@gmail.com.',
+  },
   lists: {
-    title: "قوائم القراءة الخاصة بي",
-    subtitle: "نظم كتبك في قوائم مخصصة",
-    createNew: "إنشاء قائمة جديدة",
-    createNewList: "إنشاء قائمة جديدة",
-    listName: "اسم القائمة",
-    listNamePlaceholder: "مثال: قراءة الصيف",
-    chooseIcon: "اختر أيقونة",
-    preview: "معاينة",
-    yourListName: "اسم قائمتك",
-    create: "إنشاء",
-    createAndAdd: "إنشاء وإضافة",
-    books: "كتب",
-    book: "كتاب",
-    edit: "تعديل",
-    delete: "حذف",
-    confirmDelete: "هل أنت متأكد من رغبتك في حذف هذه القائمة؟",
-    noLists: "لا توجد قوائم بعد",
-    noListsMessage: "أنشئ قائمة القراءة الأولى لبدء تنظيم كتبك.",
-    addToList: "إضافة إلى القوائم",
-    removeFromList: "إزالة من القائمة",
-    listNotFound: "القائمة غير موجودة",
-    backToLists: "العودة إلى القوائم",
-    emptyList: "هذه القائمة فارغة",
-    emptyListMessage: "ابدأ بإضافة الكتب إلى هذه القائمة لرؤيتها هنا.",
-    browseBooks: "تصفح الكتب",
-    // Default list names
-    favorites: "المفضلة",
-    wantToRead: "أريد قراءتها",
-    currentlyReading: "أقرأها حالياً",
-    finished: "انتهيت منها"
-  }
+    title: 'قوائمي', subtitle: 'محفوظة في هذا المتصفح.', createNew: 'قائمة جديدة', listName: 'اسم القائمة', listNamePlaceholder: 'قراءات الصيف',
+    chooseIcon: 'الرمز', create: 'إنشاء القائمة', createAndAdd: 'إنشاء وإضافة', count: '{{count}} كتب', countOne: 'كتاب واحد', empty: 'لا شيء هنا بعد',
+    rename: 'إعادة تسمية', delete: 'حذف', confirmDelete: 'حذف «{{name}}»؟ ستبقى الكتب في قوائمك الأخرى.', addToList: 'إضافة إلى قائمة',
+    removeFromList: 'إزالة', listNotFound: 'هذه القائمة غير موجودة', back: 'كل القوائم', emptyList: 'هذا الرف في انتظار الكتب',
+    emptyListMessage: 'افتح قائمة أي كتاب في الفهرس واختر هذه القائمة.', browseBooks: 'ابحث عن كتب', download: 'تنزيل بصيغة CSV', open: 'فتح',
+    favorites: 'المفضلة', wantToRead: 'أريد قراءتها', currentlyReading: 'أقرأ الآن', finished: 'انتهيت منها',
+  },
 };

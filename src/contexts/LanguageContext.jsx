@@ -21,7 +21,8 @@ export const LanguageProvider = ({ children }) => {
     document.documentElement.lang = language;
   }, [language]);
 
-  const t = (key) => {
+  // t('home.showingOf', { current: 40 }) fills the {{current}} of a text.
+  const t = (key, values = {}) => {
     const keys = key.split('.');
     let value = translations[language];
     
@@ -29,7 +30,7 @@ export const LanguageProvider = ({ children }) => {
       value = value?.[k];
     }
     
-    return value || key;
+    return typeof value === 'string' ? value.replace(/{{(\w+)}}/g, (_, name) => values[name] ?? '') : key;
   };
 
   const toggleLanguage = () => {
