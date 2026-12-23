@@ -36,10 +36,10 @@ export function useBooks(category = 'fiction') {
       const results = data.docs.filter(doc => doc?.key?.startsWith('/works/')).map((doc) => ({
         key: doc.key.replace('/works/', ''),
         title: doc.title || 'Untitled',
-        authors: doc.author_name?.length ? doc.author_name : ['Unknown Author'],
+        authors: doc.author_name?.length ? doc.author_name : [],
         coverUrl: doc.cover_i
           ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg?default=false`
-          : `${import.meta.env.BASE_URL}placeholder-book.png`,
+          : '',
         firstPublishYear: doc.first_publish_year || null,
         subjects: doc.subject?.slice(0, 5) || [],
         description: doc.first_sentence?.[0] || '',

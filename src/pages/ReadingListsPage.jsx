@@ -1,86 +1,66 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { PlusIcon, PencilIcon, TrashIcon } from '@heroicons/react/24/outline';
 import { useReadingLists } from '../contexts/ReadingListsContext';
 import { useLanguage } from '../contexts/LanguageContext';
-import { PlusIcon, BookOpenIcon } from '@heroicons/react/24/outline';
+import { useListText } from '../hooks/useListText';
 import { CreateListModal } from '../components/CreateListModal';
-import { ListCard } from '../components/ListCard';
+import { ListIcon } from '../components/ListIcon';
+import { Book } from '../components/Book';
 
-export const ReadingListsPage = () => {
-  const { lists, deleteList, renameList } = useReadingLists();
+// Each list is a short shelf that holds its first books.
+function ListShelf({ list }) {
   const { t } = useLanguage();
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [editingList, setEditingList] = useState(null);
-
-  const handleDeleteList = (listId) => {
-    if (window.confirm(t('lists.confirmDelete'))) {
-      deleteList(listId);
-    }
-  };
-
-  const handleRenameList = (listId, newName) => {
-    renameList(listId, newName);
-    setEditingList(null);
-  };
-
+  const { renameList, deleteList } = useReadingLists();
+  const { nameOf, countOf } = useListText();
+  const [name, setName] = useState(null);
+  function rename(e) {
+    e.preventDefault();
+    renameList(list.id, name);
+    setName(null);
+  }
   return (
-    <div className="min-h-screen py-12">
-      <div className="container-custom">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            {t('lists.title')}
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            {t('lists.subtitle')}
-          </p>
-        </div>
-
-        {/* Create New List Button */}
-        <div className="flex justify-center mb-8">
-          <button
-            onClick={() => setShowCreateModal(true)}
-            className="btn-primary flex items-center gap-2"
-          >
-            <PlusIcon className="h-5 w-5" />
-            {t('lists.createNew')}
-          </button>
-        </div>
-
-        {/* Lists Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {lists.map((list) => (
-            <ListCard
-              key={list.id}
-              list={list}
-              onEdit={() => setEditingList(list)}
-              onDelete={() => handleDeleteList(list.id)}
-              isEditing={editingList?.id === list.id}
-              onSaveEdit={(newName) => handleRenameList(list.id, newName)}
-              onCancelEdit={() => setEditingList(null)}
-            />
-          ))}
-        </div>
-
-      {/* Empty State */}
-      {lists.length === 0 && (
-        <div className="text-center py-20">
-          <div className="inline-flex p-6 rounded-full bg-gray-100 dark:bg-gray-800 mb-6">
-            <BookOpenIcon className="h-12 w-12 text-gray-400" />
-          </div>
-            <h3 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
-              {t('lists.noLists')}
-            </h3>
-            <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto mb-6">
-              {t('lists.noListsMessage')}
-            </p>
+    <li className="list-shelf">
+      <Link to={`/lists/${list.id}`} className="list-books" aria-label={`${nameOf(list)}, ${countOf(list)}`}>
+        {list.books.slice(0, 5).map(book => <Book key={book.key} book={book} size="list" />)}
+        {!list.books.length && <span className="list-gap" aria-hidden="true"><i /><i /><i /></span>}
+        {list.books.length > 5 && <span className="list-more">+{list.books.length - 5}</span>}
+      </Link>
+      <div className="list-label">
+        <ListIcon list={list} />
+        {name === null ? (
+          <div><h2><Link to={`/lists/${list.id}`}><bdi>{nameOf(list)}</bdi></Link></h2><p>{countOf(list)}</p></div>
+        ) : (
+          <form className="inline-form" onSubmit={rename}>
+            <input className="field" value={name} onChange={e => setName(e.target.value)} aria-label={t('lists.listName')} autoFocus required
+              onKeyDown={e => { if (e.key === 'Escape') setName(null); }} />
+            <button className="button">{t('common.save')}</button>
+          </form>
+        )}
+        {!list.isDefault && name === null && (
+          <div className="list-tools">
+            <button type="button" className="tool" onClick={() => setName(list.name)} aria-label={`${t('lists.rename')} ${list.name}`}><PencilIcon aria-hidden="true" /></button>
+            <button type="button" className="tool danger" aria-label={`${t('lists.delete')} ${list.name}`}
+              onClick={() => { if (window.confirm(t('lists.confirmDelete', { name: list.name }))) deleteList(list.id); }}><TrashIcon aria-hidden="true" /></button>
           </div>
         )}
       </div>
+    </li>
+  );
+}
 
-      {/* Create List Modal */}
-      {showCreateModal && (
-        <CreateListModal onClose={() => setShowCreateModal(false)} />
-      )}
+export function ReadingListsPage() {
+  const { lists } = useReadingLists();
+  const { t } = useLanguage();
+  const [creating, setCreating] = useState(false);
+  return (
+    <div className="wrap page">
+      <header className="page-head split">
+        <div><h1>{t('lists.title')}</h1><p className="lead">{t('lists.subtitle')}</p></div>
+        <button type="button" className="button large" onClick={() => setCreating(true)}><PlusIcon aria-hidden="true" />{t('lists.createNew')}</button>
+      </header>
+      <ul className="lists">{lists.map(list => <ListShelf key={list.id} list={list} />)}</ul>
+      {creating && <CreateListModal onClose={() => setCreating(false)} />}
     </div>
   );
-};
+}
