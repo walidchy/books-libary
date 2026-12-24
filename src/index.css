@@ -298,3 +298,12 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 404 ---------- */
+.notfound { display: grid; place-items: center; text-align: center; min-height: 66vh; }
+.notfound .stack { justify-items: center; gap: 16px; max-width: 540px; }
+.notfound-mark { width: 82px; height: 82px; color: var(--leaf); }
+.notfound-mark .spark { fill: var(--lamp); stroke: var(--lamp); stroke-linejoin: round; }
+.notfound-code { font-family: var(--display); font-weight: 480; font-size: clamp(60px, 13vw, 104px); line-height: .85; color: var(--lamp); letter-spacing: -.04em; }
+.notfound h1 { font-size: clamp(26px, 4vw, 38px); }
+.notfound .row { justify-content: center; margin-top: 10px; }

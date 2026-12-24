@@ -7,6 +7,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ReadingListsPage } from './pages/ReadingListsPage';
 import { ListDetailPage } from './pages/ListDetailPage';
 import { ContactPage } from './pages/ContactPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { useBooks } from './hooks/useBooks';
 import { useDarkMode } from './hooks/useDarkMode';
 import { ReadingListsProvider, useReadingLists } from './contexts/ReadingListsContext';
@@ -53,7 +54,7 @@ function Library() {
           <Route path="/lists/:listId" element={<ListDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <footer className="foot">

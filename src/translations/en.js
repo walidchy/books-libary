@@ -7,6 +7,13 @@ export const en = {
   },
   footer: { data: 'Titles and covers come from', made: 'Built by Walid Chyboub' },
   storage: { unavailable: 'This browser is not saving data. Your changes will be gone after a reload.' },
+  notFound: {
+    code: '404',
+    title: 'This page wandered off the shelf.',
+    message: 'The page you were looking for was moved or never existed. The catalog is a good place to start again.',
+    home: 'Back to the library',
+    search: 'Search books',
+  },
   home: {
     badge: 'Open Library collection', title: 'Find your next', titleHighlight: 'great read.',
     subtitle: 'Search by title or author, keep your favorites and build reading lists. No account needed.',
