@@ -17,3 +17,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </React.StrictMode>,
 )
+
+// Fade the opening screen once the app shell has painted.
+const splash = document.getElementById('splash')
+if (splash) {
+  requestAnimationFrame(() => requestAnimationFrame(() => splash.classList.add('gone')))
+  splash.addEventListener('transitionend', () => splash.remove(), { once: true })
+  setTimeout(() => splash.remove(), 1200)
+}
