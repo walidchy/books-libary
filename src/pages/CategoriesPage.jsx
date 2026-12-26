@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useBooks } from '../hooks/useBooks';
 import { SUBJECTS, SubjectBook } from '../components/Subject';
 import { Shelf, ShelfLoading, ShelfNotice } from '../components/Shelf';
-import { CatalogMore } from '../components/CatalogMore';
+import { CatalogMore, StarterStatus } from '../components/CatalogMore';
 
 export function CategoriesPage() {
   const [params] = useSearchParams();
@@ -39,7 +39,7 @@ function Subjects() {
 function Subject({ subject }) {
   const { t } = useLanguage();
   const [view, setView] = useState('shelf');
-  const { books, loading, error, retry, hasMore, loadMoreBooks, loadingMore, totalItems } = useBooks(subject.key);
+  const { books, loading, showingStarter, error, retry, hasMore, loadMoreBooks, loadingMore, totalItems } = useBooks(subject.key);
   return (
     <div className="wrap page">
       <Link to="/categories" className="back"><ArrowLeftIcon aria-hidden="true" />{t('categories.back')}</Link>
@@ -56,9 +56,10 @@ function Subject({ subject }) {
         </div>
       </header>
       <section className="catalog" aria-busy={loading || loadingMore}>
+        {showingStarter && <StarterStatus error={error} retry={retry} />}
         {loading ? <ShelfLoading /> : <Shelf books={books} view={view} />}
-        {!loading && !error && <CatalogMore shown={books.length} total={totalItems} hasMore={hasMore} loading={loadingMore} onMore={loadMoreBooks} />}
-        {error && <ShelfNotice alert title={t('home.booksError')}><button type="button" className="button" onClick={retry}>{t('common.retry')}</button></ShelfNotice>}
+        {!loading && !error && !showingStarter && <CatalogMore shown={books.length} total={totalItems} hasMore={hasMore} loading={loadingMore} onMore={loadMoreBooks} />}
+        {error && !showingStarter && <ShelfNotice alert title={t(error.startIndex ? 'home.moreError' : 'home.booksError')}><button type="button" className="button" onClick={retry}>{t('common.retry')}</button></ShelfNotice>}
         {!loading && !error && !books.length && <ShelfNotice title={t('categories.noBooksFound')}><Link to="/categories" className="button">{t('categories.browseOther')}</Link></ShelfNotice>}
       </section>
     </div>

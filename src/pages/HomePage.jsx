@@ -4,7 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useReadingLists } from '../contexts/ReadingListsContext';
 import { SearchPanel } from '../components/SearchPanel';
 import { Shelf, ShelfLoading, ShelfNotice } from '../components/Shelf';
-import { CatalogMore } from '../components/CatalogMore';
+import { CatalogMore, StarterStatus } from '../components/CatalogMore';
 import { Story } from '../components/Story';
 
 const ORDER = {
@@ -17,7 +17,7 @@ export function HomePage({ catalog }) {
   const { t } = useLanguage();
   const { lists } = useReadingLists();
   const [sortBy, setSortBy] = useState('relevance');
-  const { books, loading, error, retry, searchTerm, setSearchTerm, filterAuthor, setFilterAuthor, loadingMore, loadMoreBooks, hasMore, totalItems } = catalog;
+  const { books, loading, showingStarter, error, retry, searchTerm, setSearchTerm, filterAuthor, setFilterAuthor, loadingMore, loadMoreBooks, hasMore, totalItems } = catalog;
   const sorted = useMemo(() => (ORDER[sortBy] ? [...books].sort(ORDER[sortBy]) : books), [books, sortBy]);
   const favorites = lists.find(list => list.id === 'favorites')?.books ?? [];
 
@@ -62,9 +62,10 @@ export function HomePage({ catalog }) {
             </label>
           </div>
         )}
+        {showingStarter && <StarterStatus error={error} retry={retry} />}
         {loading ? <ShelfLoading /> : <Shelf books={sorted} />}
-        {!loading && !error && <CatalogMore shown={books.length} total={totalItems} hasMore={hasMore} loading={loadingMore} onMore={loadMoreBooks} />}
-        {error && <ShelfNotice alert title={t('home.booksError')}><button type="button" className="button" onClick={retry}>{t('common.retry')}</button></ShelfNotice>}
+        {!loading && !error && !showingStarter && <CatalogMore shown={books.length} total={totalItems} hasMore={hasMore} loading={loadingMore} onMore={loadMoreBooks} />}
+        {error && !showingStarter && <ShelfNotice alert title={t(error.startIndex ? 'home.moreError' : 'home.booksError')}><button type="button" className="button" onClick={retry}>{t('common.retry')}</button></ShelfNotice>}
         {!loading && !error && !books.length && (
           <ShelfNotice title={t('home.noBooksFound')} text={t('home.noBooksMessage')}>
             <button type="button" className="button" onClick={() => { setSearchTerm(''); setFilterAuthor(''); }}>{t('home.clearFilters')}</button>

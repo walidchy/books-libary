@@ -1,113 +1,76 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import axios from 'axios';
-
-const pageSize = 40;
-const fields = 'key,title,author_name,cover_i,first_publish_year,subject,first_sentence,number_of_pages_median,ratings_average,ratings_count,publisher,isbn';
+import { readPage, searchParams, starterBooks } from '../utils/catalog';
 
 export function useBooks(category = 'fiction') {
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterAuthor, setFilterAuthor] = useState('');
-  const [activeQuery, setActiveQuery] = useState('');
-  const [totalItems, setTotalItems] = useState(0);
-  const [offset, setOffset] = useState(0);
-  const [hasMore, setHasMore] = useState(false);
+  const [result, setResult] = useState(null);
+  const [failure, setFailure] = useState(null);
+  const [morePending, setMorePending] = useState(null);
   const request = useRef(null);
+  const term = searchTerm.trim();
+  const author = filterAuthor.trim();
+  const query = useMemo(() => ({ subject: category, term, author }), [category, term, author]);
+  const local = useMemo(() => starterBooks(query), [query]);
 
-  const fetchPage = useCallback(async (query, startIndex = 0) => {
+  const fetchPage = useCallback(async (startIndex = 0) => {
     request.current?.abort();
     request.current = new AbortController();
     const { signal } = request.current;
-    setError(null);
-    setLoading(startIndex === 0);
-    setLoadingMore(startIndex > 0);
-
+    setFailure(null);
+    setMorePending(startIndex ? query : null);
     try {
       const { data } = await axios.get('https://openlibrary.org/search.json', {
         signal,
-        timeout: 12000,
-        params: { q: query, offset: startIndex, limit: pageSize, fields },
+        timeout: 15000,
+        params: searchParams(query, startIndex),
       });
       if (signal.aborted) return;
-
-      const results = data.docs.filter(doc => doc?.key?.startsWith('/works/')).map((doc) => ({
-        key: doc.key.replace('/works/', ''),
-        title: doc.title || 'Untitled',
-        authors: doc.author_name?.length ? doc.author_name : [],
-        coverUrl: doc.cover_i
-          ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg?default=false`
-          : '',
-        firstPublishYear: doc.first_publish_year || null,
-        subjects: doc.subject?.slice(0, 5) || [],
-        description: doc.first_sentence?.[0] || '',
-        pageCount: doc.number_of_pages_median || null,
-        averageRating: doc.ratings_average || null,
-        ratingsCount: doc.ratings_count || 0,
-        publisher: doc.publisher?.[0] || '',
-        isbn: doc.isbn?.[0] || '',
-        infoLink: `https://openlibrary.org${doc.key}`,
-      }));
-
-      const count = data.numFound ?? data.num_found ?? 0;
-      const nextOffset = startIndex + data.docs.length;
-      setBooks((previous) => {
-        const combined = startIndex ? [...previous, ...results] : results;
-        return [...new Map(combined.map((book) => [book.key, book])).values()];
+      const page = readPage(data, startIndex);
+      setResult(previous => {
+        const earlier = startIndex && previous?.query === query ? previous.books : [];
+        const all = [...earlier, ...page.books];
+        const books = [...new Map(all.map(book => [book.key, book])).values()];
+        return { ...page, query, books };
       });
-      setTotalItems(count);
-      setOffset(nextOffset);
-      setHasMore(results.length > 0 && nextOffset < count);
     } catch {
-      if (!signal.aborted) {
-        if (startIndex === 0) {
-          setBooks([]);
-          setTotalItems(0);
-          setHasMore(false);
-        }
-        setError({ startIndex });
-      }
+      if (!signal.aborted) setFailure({ query, startIndex });
     } finally {
-      if (!signal.aborted) {
-        setLoading(false);
-        setLoadingMore(false);
-      }
+      if (!signal.aborted) setMorePending(null);
     }
-  }, []);
+  }, [query]);
 
-  const term = searchTerm.trim();
-  const author = filterAuthor.trim();
-  const query = !category ? '' : [term, author ? 'author:"' + author.replaceAll('"', '') + '"' : '']
-    .filter(Boolean).join(' AND ') || 'subject:' + category;
   useEffect(() => {
-    if (!query) return;
-    const timer = setTimeout(() => {
-      setActiveQuery(query);
-      fetchPage(query);
-    }, term || author ? 300 : 0);
+    if (!category) return;
+    const timer = setTimeout(() => fetchPage(), term || author ? 400 : 0);
     return () => {
       clearTimeout(timer);
       request.current?.abort();
     };
-  }, [query, term, author, fetchPage]);
+  }, [category, term, author, fetchPage]);
 
-  const searching = loading || activeQuery !== query;
+  // Show matching starter books immediately. A successful empty response is
+  // authoritative, and a failed next page must leave the earlier pages intact.
+  const live = result?.query === query ? result : null;
+  const error = failure?.query === query ? failure : null;
+  const showingStarter = !live && local.length > 0;
+  const loadingMore = morePending === query;
   return {
-    books,
-    loading: searching,
+    books: live?.books ?? local,
+    loading: Boolean(category && !live && !showingStarter && !error),
     loadingMore,
-    error: searching ? null : error,
-    retry: () => fetchPage(query, error?.startIndex),
+    showingStarter,
+    error,
+    retry: () => fetchPage(error?.startIndex),
     searchTerm,
     setSearchTerm,
     filterAuthor,
     setFilterAuthor,
     loadMoreBooks: () => {
-      if (!searching && !loadingMore && hasMore) fetchPage(query, offset);
+      if (live?.hasMore && !loadingMore) fetchPage(live.next);
     },
-    hasMore,
-    totalItems,
+    hasMore: live?.hasMore ?? false,
+    totalItems: live?.total ?? local.length,
   };
 }

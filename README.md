@@ -29,7 +29,8 @@ Open the address printed by Vite, normally http://localhost:3000. Search for a t
 
 ## Data and services
 
-- Catalog results and covers require access to Open Library. Favorites, lists and preferences belong to the current browser.
+- The first shelf comes from a bundled selection of 75 works from [Open Library subjects](https://openlibrary.org/dev/docs/api/subjects) and the three classic shortcuts. It remains searchable by title, subject and author while [live search](https://openlibrary.org/dev/docs/api/search) is unavailable. The shelf indicates when it is showing local matches.
+- A successful response replaces the selection, including when there are no matches. Retry keeps earlier pages in place. Covers load separately and use the cloth binding on failure. Favorites, lists and preferences belong to the current browser.
 - The contact form sends the entered name, email address and message to FormSubmit. Before publishing a fork, change the recipient in `src/pages/ContactPage.jsx` and activate the new address.
 - Fonts (Fraunces, Figtree and Noto for Arabic) ship with the app, so no request goes to a font service.
 

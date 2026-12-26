@@ -12,3 +12,13 @@ export function CatalogMore({ shown, total, hasMore, loading, onMore }) {
     </div>
   );
 }
+
+export function StarterStatus({ error, retry }) {
+  const { t } = useLanguage();
+  return (
+    <div className="starter-status">
+      <p role="status">{t(error ? 'home.starterOnly' : 'home.starterUpdating')}</p>
+      {error && <button type="button" className="text-link" onClick={retry}>{t('common.retry')}</button>}
+    </div>
+  );
+}

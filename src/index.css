@@ -122,6 +122,8 @@
 .classics button { min-height: 40px; padding-inline: 7px; font-family: var(--display); font-style: italic; font-size: 18px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; }
 .classics button:hover { text-decoration-color: var(--lamp); }
 .catalog { padding-block: 56px 96px; }
+.starter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
+.starter-status .text-link { color: var(--ink); }
 .page .catalog { padding-block: 36px 0; }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 14px 24px; margin-bottom: 26px; }
 .section-head h2 { font-size: clamp(32px, 3.6vw, 48px); }
