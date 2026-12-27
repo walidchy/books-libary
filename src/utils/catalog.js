@@ -17,6 +17,7 @@ function withLinks({ cover, ...book }) {
 }
 
 const localBooks = starter.map(withLinks);
+const checkedYears = new Map(starter.map(book => [book.key, book.firstPublishYear]));
 const fold = value => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
 export function starterBooks({ subject, term, author }) {
@@ -35,12 +36,13 @@ export function readPage(data, offset = 0) {
   if (!Array.isArray(data?.docs)) throw new Error('Invalid catalog response');
   const books = data.docs
     .filter(doc => /^\/works\/OL\d+W$/.test(doc?.key))
-    .map(doc => withLinks({
-      key: doc.key.slice(7),
+    .map(doc => ({ doc, key: doc.key.slice(7) }))
+    .map(({ doc, key }) => withLinks({
+      key,
       title: doc.title || 'Untitled',
       authors: Array.isArray(doc.author_name) ? doc.author_name : [],
       cover: doc.cover_i,
-      firstPublishYear: doc.first_publish_year || null,
+      firstPublishYear: checkedYears.has(key) ? checkedYears.get(key) : doc.first_publish_year || null,
       pageCount: doc.number_of_pages_median || null,
       averageRating: Number(doc.ratings_average) || null,
       ratingsCount: doc.ratings_count || 0,

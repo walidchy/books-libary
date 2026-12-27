@@ -56,3 +56,12 @@ test('zero matches are different from service errors and incomplete results', ()
     assert.throws(() => readPage(bad));
   }
 });
+
+test('checked years replace the wrong ones Open Library gives for the same work', () => {
+  const { books } = readPage({ docs: [
+    { key: '/works/OL258902W', title: 'Macbeth', first_publish_year: 1508 },
+    { key: '/works/OL26446888W', title: 'The Odyssey', first_publish_year: 1946 },
+    { key: '/works/OL1W', title: 'Another book', first_publish_year: 1999 },
+  ], numFound: 3 });
+  assert.deepEqual(books.map(b => b.firstPublishYear), [1623, null, 1999]);
+});
