@@ -12,6 +12,8 @@ Books stand on shelves and turn to show their pages when you point at them. A bo
 
 Select Science, save three titles with the heart controls and open **My Lists → Favorites**. Reload the page to check persistence, then switch to Arabic to compare reading direction.
 
+Books added to **Finished** also take their place on the shelf of the year, which counts them against a goal you choose.
+
 ![Science results loaded from Open Library](docs/screenshots/catalog.webp)
 
 ## Start locally
@@ -51,7 +53,7 @@ Colours, type and components are in `src/index.css`. The palette is a set of CSS
 
 ```sh
 npm run lint
-node --test
+npm test
 npm run build
 npm run preview
 ```

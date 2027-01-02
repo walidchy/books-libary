@@ -70,4 +70,9 @@ export const ar = {
     emptyListMessage: 'افتح قائمة أي كتاب في الفهرس واختر هذه القائمة.', browseBooks: 'ابحث عن كتب', download: 'تنزيل بصيغة CSV', open: 'فتح',
     favorites: 'المفضلة', wantToRead: 'أريد قراءتها', currentlyReading: 'أقرأ الآن', finished: 'انتهيت منها',
   },
+  year: {
+    title: 'رفّك لسنة {{year}}', count: 'الكتب المقروءة: {{done}} من {{goal}}.', goal: 'هدف السنة', less: 'كتاب أقل', more: 'كتاب إضافي',
+    start: 'أضف كتابًا إلى «انتهيت منها» ليأخذ المكان الأول.', even: 'أنت على الموعد تمامًا.', ahead: 'أنت متقدم بـ {{count}}.',
+    behind: 'أنت متأخر بـ {{count}}. كتاب قصير قد يساعد.', reached: 'بلغت الهدف، والباقي للمتعة.',
+  },
 };

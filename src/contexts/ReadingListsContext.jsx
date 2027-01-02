@@ -1,4 +1,5 @@
 import { loadLibrary } from './listStorage';
+import { finish } from '../utils/year';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const ReadingListsContext = createContext();
@@ -47,7 +48,7 @@ export const ReadingListsProvider = ({ children }) => {
       if (list.id === listId) {
         const bookExists = list.books.some(b => b.key === book.key);
         if (!bookExists) {
-          return { ...list, books: [...list.books, book] };
+          return { ...list, books: [...list.books, listId === 'finished' ? finish(book) : book] };
         }
       }
       return list;

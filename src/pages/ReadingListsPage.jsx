@@ -7,6 +7,7 @@ import { useListText } from '../hooks/useListText';
 import { CreateListModal } from '../components/CreateListModal';
 import { ListIcon } from '../components/ListIcon';
 import { Book } from '../components/Book';
+import { YearShelf } from '../components/YearShelf';
 
 // Each list is a short shelf that holds its first books.
 function ListShelf({ list }) {
@@ -59,6 +60,7 @@ export function ReadingListsPage() {
         <div><h1>{t('lists.title')}</h1><p className="lead">{t('lists.subtitle')}</p></div>
         <button type="button" className="button large" onClick={() => setCreating(true)}><PlusIcon aria-hidden="true" />{t('lists.createNew')}</button>
       </header>
+      <YearShelf />
       <ul className="lists">{lists.map(list => <ListShelf key={list.id} list={list} />)}</ul>
       {creating && <CreateListModal onClose={() => setCreating(false)} />}
     </div>

@@ -70,4 +70,9 @@ export const en = {
     emptyListMessage: 'Open a book’s list menu in the catalog and choose this list.', browseBooks: 'Find books', download: 'Download as CSV', open: 'Open',
     favorites: 'Favorites', wantToRead: 'Want to read', currentlyReading: 'Reading now', finished: 'Finished',
   },
+  year: {
+    title: 'Your {{year}} shelf', count: '{{done}} of {{goal}} books.', goal: 'Goal for the year', less: 'One book less', more: 'One book more',
+    start: 'Add a book to Finished and it takes the first place.', even: 'Right on pace.', ahead: 'Ahead of pace by {{count}}.',
+    behind: 'Behind pace by {{count}}. A short one would help.', reached: 'Goal reached. The rest is for pleasure.',
+  },
 };

@@ -225,6 +225,15 @@
 .segmented [aria-pressed=true] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px #0a1f1a26; }
 
 /* ---------- lists ---------- */
+.year { margin-bottom: 56px; padding: clamp(20px, 2.6vw, 32px); border-radius: 22px; background: color-mix(in srgb, var(--leaf) 9%, var(--page)); }
+.year-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 32px; }
+.year h2 { font-size: clamp(26px, 2.8vw, 38px); } .year p { margin-top: 8px; color: var(--muted); } .year strong { color: var(--ink); font-weight: 600; }
+.goal { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 16px; } .goal span { margin-inline-end: 8px; }
+.goal b { min-width: 2ch; color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; text-align: center; } .goal .tool:disabled { opacity: .35; }
+.year-shelf { display: flex; align-items: flex-end; gap: 10px; margin-top: 22px; padding: 0 10px; border-bottom: 10px solid var(--wood); border-radius: 3px; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.year-shelf > * { flex: none; } .year-shelf .book { padding-top: 10px; animation: shelve .5s cubic-bezier(.2, .8, .2, 1); }
+.year-shelf i { width: 46px; height: 74px; border: 2px dashed color-mix(in srgb, var(--leaf) 42%, transparent); border-bottom: 0; border-radius: 4px 4px 0 0; } .year-shelf i:nth-child(3n) { height: 66px; } .year-shelf i:nth-child(4n) { height: 80px; }
+@keyframes shelve { from { transform: translateY(-26px) rotate(4deg); opacity: 0; } }
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 40px; }
 .list-books { display: flex; align-items: flex-end; gap: 12px; height: 176px; padding: 0 20px 12px; border-bottom: 12px solid var(--wood); border-radius: 4px; overflow: hidden; transition: background-color .2s; background: linear-gradient(transparent 40%, color-mix(in srgb, var(--leaf) 9%, transparent)); }
 .list-books:hover { background-color: color-mix(in srgb, var(--leaf) 6%, transparent); }
@@ -277,7 +286,7 @@
   .brand { font-size: 20px; } .topbar .wrap { gap: 8px; }
   .hero, .about, .contact { grid-template-columns: 1fr; gap: 28px; } .hero .story, .about .story { max-width: 300px; margin-inline: auto; }
   .search-bar { grid-template-columns: 1fr; } .search-field input { height: 56px; } .search-field + .search-field { border-inline-start: 0; border-top: 1.5px solid var(--line); }
-  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .stand { height: 218px; } .book { --w: 118px; --h: 184px; } .label { padding-inline: 8px; } .tools { margin-inline-start: -10px; }
+  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .stand { height: 218px; } .book { --w: 118px; --h: 184px; } .book-sm { --w: 54px; --h: 80px; } .label { padding-inline: 8px; } .tools { margin-inline-start: -10px; }
   .subjects .stand { height: 214px; } .book-subject { --w: 122px; --h: 184px; } .stamped .cloth-title { font-size: 17px; }
   .lists, .facts-list, .pair { grid-template-columns: minmax(0, 1fr); } .lists { gap: 36px; } .list-books { gap: 9px; padding-inline: 12px; } .book-list { --w: 78px; --h: 118px; } .list-books { height: 152px; }
   .list-books .book:nth-child(n+5) { display: none; }
