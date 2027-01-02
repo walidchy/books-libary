@@ -1,16 +1,13 @@
-import { useState } from 'react';
 import { HeartIcon, FolderPlusIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import { HeartIcon as HeartSolid, StarIcon } from '@heroicons/react/24/solid';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useReadingLists } from '../contexts/ReadingListsContext';
-import { AddToListModal } from './AddToListModal';
 import { Book } from './Book';
 
 // One place on the shelf: the book, and under it a label with what is known about it.
 export function BookTile({ book, onRemove }) {
   const { t, language } = useLanguage();
-  const { isBookInList, addBookToList, removeBookFromList } = useReadingLists();
-  const [choosing, setChoosing] = useState(false);
+  const { isBookInList, addBookToList, removeBookFromList, setChoosing } = useReadingLists();
   const liked = isBookInList('favorites', book.key);
   const number = new Intl.NumberFormat(language === 'ar' ? 'ar-MA' : 'en');
   const facts = [book.firstPublishYear, book.pageCount && `${number.format(book.pageCount)} ${t('book.pages')}`].filter(Boolean);
@@ -41,14 +38,13 @@ export function BookTile({ book, onRemove }) {
               aria-label={`${t(liked ? 'book.removeFromFavorites' : 'book.addToFavorites')} ${book.title}`}>
               {liked ? <HeartSolid aria-hidden="true" /> : <HeartIcon aria-hidden="true" />}
             </button>
-            <button type="button" className="tool" aria-haspopup="dialog" onClick={() => setChoosing(true)}
+            <button type="button" className="tool" aria-haspopup="dialog" onClick={() => setChoosing(book)}
               aria-label={`${t('lists.addToList')} ${book.title}`}>
               <FolderPlusIcon aria-hidden="true" />
             </button>
           </>}
         </div>
       </div>
-      {choosing && <AddToListModal book={book} onClose={() => setChoosing(false)} />}
     </article>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { AddToListModal } from './components/AddToListModal';
 import { Header } from './components/Header';
 import { HomePage } from './pages/HomePage';
 import { CategoriesPage } from './pages/CategoriesPage';
@@ -23,7 +24,7 @@ function Library() {
   const { t, language } = useLanguage();
   const { pathname, search, hash } = useLocation();
   const { isDarkMode, toggleDarkMode } = useDarkMode();
-  const { temporary } = useReadingLists();
+  const { temporary, choosing, setChoosing } = useReadingLists();
   const catalog = useBooks(pathname === '/' ? 'fiction' : null);
 
   useEffect(() => {
@@ -57,6 +58,7 @@ function Library() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      {choosing && <AddToListModal book={choosing} onClose={() => setChoosing(null)} />}
       <footer className="foot">
         <div className="wrap">
           <p>{t('footer.data')} <a href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">Open Library</a></p>

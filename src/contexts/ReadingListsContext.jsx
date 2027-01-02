@@ -7,6 +7,8 @@ export const ReadingListsProvider = ({ children }) => {
   const [{ initial, writable }] = useState(loadLibrary);
   const [lists, setLists] = useState(initial);
   const [temporary, setTemporary] = useState(!writable);
+  // The book whose lists are being chosen. Kept here because its tile may leave the shelf meanwhile.
+  const [choosing, setChoosing] = useState(null);
   useEffect(() => {
     if (!writable) return;
     try {
@@ -81,6 +83,7 @@ export const ReadingListsProvider = ({ children }) => {
   return (
     <ReadingListsContext.Provider value={{
       lists, temporary,
+      choosing, setChoosing,
       createList,
       deleteList,
       renameList,
